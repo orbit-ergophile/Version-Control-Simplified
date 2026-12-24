@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="theme-color" content="#202b2a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical Git and GitHub learning guide by Md Faisal.">
+  <meta name="theme-color" content="#101827">
+  <title>Version Control, Made Practical — Md Faisal</title>
+  <style>
+
+    :root {
+      color-scheme: light;
+      --bg: #f4f3ef;
+      --panel: #fffefa;
+      --text: #202b2a;
+      --muted: #6e7975;
+      --line: #e4e4dc;
+      --accent: #647b70;
+      --accent-strong: #40594e;
+      --accent-soft: #edf1ed;
+      --code-bg: #202a29;
+      --code-text: #e9eee9;
+      --shadow: 0 12px 34px rgba(32,43,42,.045);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15.5px/1.78 Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #293f35; }
+    .topbar {
+      background: #202b2a; color: #f7f7f1;
+      padding: 18px 26px 58px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner { max-width: 1320px; margin: auto; }
+    .site-nav {
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding-bottom: 54px;
+    }
+    .brand {
+      color:#f7f7f1; font-size:.86rem; font-weight:700; letter-spacing:.09em;
+      text-transform:uppercase; text-decoration:none;
+    }
+    .brand-mark {
+      display:inline-grid; place-items:center; width:30px; height:30px; margin-right:9px;
+      border:1px solid rgba(255,255,255,.35); border-radius:50%; font-size:.72rem;
+      vertical-align:middle; letter-spacing:0;
+    }
+    .nav-link {
+      color:#d3dcd6; font-size:.82rem; text-decoration:none;
+      border-bottom:1px solid rgba(211,220,214,.35); padding-bottom:3px;
+    }
+    .nav-link:hover { color:white; border-color:white; }
+    .eyebrow {
+      color:#aebdb4; font-size:.72rem; font-weight:700; letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+    .topbar h1 {
+      max-width:850px; margin:13px 0 13px; font-size:clamp(2.15rem,5vw,4.15rem);
+      line-height:1.08; font-weight:550; letter-spacing:-.055em;
+    }
+    .topbar p { max-width:690px; margin:0; color:#c3cec7; font-size:1.02rem; line-height:1.75; }
+    .hero-meta {
+      display:flex; flex-wrap:wrap; gap:9px 22px; margin-top:27px;
+      color:#b7c4bc; font-size:.76rem; letter-spacing:.04em;
+    }
+    .hero-meta span::before { content:"—"; color:#8ea497; margin-right:8px; }
+    .layout {
+      max-width:1320px; margin:34px auto 30px; padding:0 26px;
+      display:grid; grid-template-columns:260px minmax(0,1fr); gap:25px; align-items:start;
+    }
+    .sidebar {
+      position:sticky; top:18px; max-height:calc(100vh - 36px); overflow:auto;
+      background:rgba(255,254,250,.82); border:1px solid var(--line);
+      border-radius:5px; padding:19px 14px; box-shadow:none;
+    }
+    .sidebar-head {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:0 8px 13px; border-bottom:1px solid var(--line);
+    }
+    .sidebar-head strong {
+      color:#384640; font-size:.72rem; font-weight:750; letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .toc { display:flex; flex-direction:column; gap:2px; padding-top:11px; }
+    .toc-link {
+      display:block; padding:5px 8px; border-radius:3px; color:#64716a;
+      font-size:.76rem; line-height:1.48; transition:background .15s,color .15s;
+    }
+    .toc-link:hover { background:var(--accent-soft); color:var(--accent-strong); text-decoration:none; }
+    .toc-sub { padding-left:21px; font-size:.73rem; }
+    .content {
+      min-width:0; background:var(--panel); border:1px solid var(--line);
+      border-radius:5px; padding:clamp(25px,4.4vw,62px); box-shadow:var(--shadow);
+    }
+    .content > :first-child { margin-top:0; }
+    .content h1 {
+      font-size:2.15rem; line-height:1.18; letter-spacing:-.045em; font-weight:570;
+    }
+    .content h2 {
+      margin-top:2.7em; padding:0 0 .55em; border-bottom:1px solid var(--line);
+      color:#283632; font-size:1.55rem; line-height:1.3; letter-spacing:-.035em; font-weight:580;
+    }
+    .content h3 {
+      margin-top:1.9em; color:#40564b; font-size:1.08rem; letter-spacing:-.015em; font-weight:650;
+    }
+    .content p, .content li { color:#4d5a54; }
+    .content li { margin:.3em 0; padding-left:.12em; }
+    .content strong { color:#293a33; font-weight:680; }
+    .content blockquote {
+      margin:1.5em 0; padding:14px 19px; border-left:2px solid #8ca394;
+      background:#f2f4ef; color:#58665e; border-radius:0 3px 3px 0;
+    }
+    .content blockquote p { margin:.2em 0; }
+    .content code {
+      padding:.15em .4em; border-radius:3px; background:#eef0eb;
+      color:#526b5d; font-size:.87em;
+    }
+    .content pre {
+      overflow:auto; padding:19px 21px; border-radius:4px; background:var(--code-bg);
+      color:var(--code-text); line-height:1.62; font-size:.85rem;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .content pre code { padding:0; background:transparent; color:inherit; font-size:inherit; }
+    .content table {
+      display:block; width:100%; overflow-x:auto; border-collapse:collapse;
+      margin:1.5em 0; font-size:.88rem;
+    }
+    .content th, .content td {
+      padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top;
+    }
+    .content th {
+      background:#f0f2ed; color:#34453c; font-size:.76rem;
+      font-weight:750; letter-spacing:.045em;
+    }
+    .content tr:nth-child(even) td { background:#fbfaf6; }
+    .content hr { border:0; border-top:1px solid var(--line); margin:2.5em 0; }
+    .content img { max-width:100%; height:auto; }
+    .content input[type=checkbox] { margin-right:.5em; accent-color:var(--accent); }
+    .footer {
+      max-width:1320px; margin:0 auto 34px; padding:0 26px;
+      color:#87918b; font-size:.75rem; letter-spacing:.025em;
+    }
+    .toolbar { display:flex; gap:8px; align-items:center; }
+    .toolbar button {
+      border:1px solid #d9ded6; background:transparent; color:#5c6a61;
+      border-radius:3px; padding:6px 9px; cursor:pointer; font:inherit; font-size:.72rem;
+    }
+    .toolbar button:hover { background:var(--accent-soft); color:var(--accent-strong); }
+    .mobile-toc { display:none; }
+    @media (max-width:900px) {
+      .layout { grid-template-columns:1fr; margin-top:18px; }
+      .sidebar { position:static; max-height:none; }
+      .toc { display:none; }
+      .sidebar.open .toc { display:flex; }
+      .mobile-toc { display:inline-block; }
+      .site-nav { padding-bottom:38px; }
+    }
+    @media (max-width:600px) {
+      .topbar { padding:15px 19px 42px; }
+      .site-nav { padding-bottom:35px; }
+      .layout { padding:0 11px; }
+      .content { padding:23px 18px; }
+      .content h1 { font-size:1.75rem; }
+      .content h2 { font-size:1.34rem; }
+      .topbar p { font-size:.94rem; }
+    }
+    @media print {
+      body { background:white; }
+      .topbar { background:white; color:#111; padding:0; }
+      .topbar p, .eyebrow, .hero-meta { color:#444; }
+      .site-nav, .sidebar, .toolbar { display:none !important; }
+      .layout { display:block; margin:0; padding:0; }
+      .content { border:0; box-shadow:none; padding:0; }
+      .content pre { white-space:pre-wrap; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="https://ergophile.co.in/"><span class="brand-mark">MF</span>Md Faisal</a>
+        <a class="nav-link" href="https://ergophile.co.in/">Back to portfolio ↗</a>
+      </nav>
+      <div class="eyebrow">Learning notes · Data and operations</div>
+      <h1>Version control,<br>made practical.</h1>
+      <p>A considered, hands-on guide to Git and GitHub — from your first repository to collaborative workflows and reliable analytics projects.</p>
+      <div class="hero-meta">
+        <span>Git fundamentals</span>
+        <span>GitHub collaboration</span>
+        <span>Data analytics workflow</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <strong>On this page</strong>
+        <div class="toolbar">
+          <button class="mobile-toc" id="toggleToc" type="button" aria-expanded="false">Contents</button>
+          <button type="button" onclick="window.print()" aria-label="Print or save as PDF">Print</button>
+        </div>
+      </div>
+      <nav class="toc" aria-label="Table of contents">
+        <a class="toc-link" href="#version-control-with-git-github-complete-tutorial">Version Control with Git &amp; GitHub — Complete Tutorial</a>
+<a class="toc-link" href="#1-learning-goals">1. Learning goals</a>
+<a class="toc-link" href="#2-what-is-version-control">2. What is version control?</a>
+<a class="toc-link toc-sub" href="#why-version-control-is-useful">Why version control is useful</a>
+<a class="toc-link" href="#3-git-vs-github">3. Git vs GitHub</a>
+<a class="toc-link toc-sub" href="#git">Git</a>
+<a class="toc-link toc-sub" href="#github">GitHub</a>
+<a class="toc-link" href="#4-how-git-works">4. How Git works</a>
+<a class="toc-link toc-sub" href="#41-working-directory">4.1 Working directory</a>
+<a class="toc-link toc-sub" href="#42-staging-area-index">4.2 Staging area (index)</a>
+<a class="toc-link toc-sub" href="#43-local-repository">4.3 Local repository</a>
+<a class="toc-link toc-sub" href="#44-remote-repository">4.4 Remote repository</a>
+<a class="toc-link toc-sub" href="#the-core-cycle">The core cycle</a>
+<a class="toc-link" href="#1-inspect-your-project">1. Inspect your project</a>
+<a class="toc-link" href="#2-stage-selected-changes">2. Stage selected changes</a>
+<a class="toc-link" href="#3-review-what-is-staged">3. Review what is staged</a>
+<a class="toc-link" href="#4-save-a-commit-locally">4. Save a commit locally</a>
+<a class="toc-link" href="#5-share-committed-work">5. Share committed work</a>
+<a class="toc-link" href="#5-install-git">5. Install Git</a>
+<a class="toc-link toc-sub" href="#windows">Windows</a>
+<a class="toc-link toc-sub" href="#macos">macOS</a>
+<a class="toc-link toc-sub" href="#linux-ubuntudebian">Linux (Ubuntu/Debian)</a>
+<a class="toc-link toc-sub" href="#verify-the-installation">Verify the installation</a>
+<a class="toc-link" href="#6-configure-git">6. Configure Git</a>
+<a class="toc-link toc-sub" href="#view-configuration">View configuration</a>
+<a class="toc-link toc-sub" href="#configuration-levels">Configuration levels</a>
+<a class="toc-link" href="#7-create-your-first-repository">7. Create your first repository</a>
+<a class="toc-link toc-sub" href="#step-1-create-a-project-folder">Step 1: Create a project folder</a>
+<a class="toc-link toc-sub" href="#step-2-initialize-git">Step 2: Initialize Git</a>
+<a class="toc-link toc-sub" href="#step-3-check-the-repository">Step 3: Check the repository</a>
+<a class="toc-link toc-sub" href="#step-4-create-a-file">Step 4: Create a file</a>
+<a class="toc-link" href="#my-git-practice">My Git Practice</a>
+<a class="toc-link toc-sub" href="#step-5-check-status-again">Step 5: Check status again</a>
+<a class="toc-link toc-sub" href="#step-6-stage-and-commit">Step 6: Stage and commit</a>
+<a class="toc-link toc-sub" href="#step-7-view-history">Step 7: View history</a>
+<a class="toc-link toc-sub" href="#clone-an-existing-repository">Clone an existing repository</a>
+<a class="toc-link" href="#8-the-daily-git-workflow">8. The daily Git workflow</a>
+<a class="toc-link" href="#9-staging-and-commits">9. Staging and commits</a>
+<a class="toc-link toc-sub" href="#91-stage-a-single-file">9.1 Stage a single file</a>
+<a class="toc-link toc-sub" href="#92-stage-several-files">9.2 Stage several files</a>
+<a class="toc-link toc-sub" href="#93-stage-all-changes">9.3 Stage all changes</a>
+<a class="toc-link toc-sub" href="#94-unstage-a-file">9.4 Unstage a file</a>
+<a class="toc-link toc-sub" href="#95-commit-staged-changes">9.5 Commit staged changes</a>
+<a class="toc-link toc-sub" href="#96-commit-tracked-changes-without-an-explicit-add">9.6 Commit tracked changes without an explicit add</a>
+<a class="toc-link toc-sub" href="#97-amend-the-latest-commit">9.7 Amend the latest commit</a>
+<a class="toc-link toc-sub" href="#writing-good-commit-messages">Writing good commit messages</a>
+<a class="toc-link" href="#10-inspect-changes-and-history">10. Inspect changes and history</a>
+<a class="toc-link toc-sub" href="#101-check-status">10.1 Check status</a>
+<a class="toc-link toc-sub" href="#102-view-unstaged-changes">10.2 View unstaged changes</a>
+<a class="toc-link toc-sub" href="#103-view-staged-changes">10.3 View staged changes</a>
+<a class="toc-link toc-sub" href="#104-compare-two-commits">10.4 Compare two commits</a>
+<a class="toc-link toc-sub" href="#105-view-commit-history">10.5 View commit history</a>
+<a class="toc-link toc-sub" href="#106-inspect-a-commit">10.6 Inspect a commit</a>
+<a class="toc-link toc-sub" href="#107-filter-history">10.7 Filter history</a>
+<a class="toc-link toc-sub" href="#108-find-who-last-changed-each-line">10.8 Find who last changed each line</a>
+<a class="toc-link" href="#11-branches">11. Branches</a>
+<a class="toc-link toc-sub" href="#list-branches">List branches</a>
+<a class="toc-link toc-sub" href="#create-a-branch">Create a branch</a>
+<a class="toc-link toc-sub" href="#create-and-switch-in-one-command">Create and switch in one command</a>
+<a class="toc-link toc-sub" href="#switch-branches">Switch branches</a>
+<a class="toc-link toc-sub" href="#rename-a-branch">Rename a branch</a>
+<a class="toc-link toc-sub" href="#delete-a-merged-local-branch">Delete a merged local branch</a>
+<a class="toc-link toc-sub" href="#delete-a-remote-branch">Delete a remote branch</a>
+<a class="toc-link toc-sub" href="#typical-branch-example">Typical branch example</a>
+<a class="toc-link" href="#edit-files-then">Edit files, then:</a>
+<a class="toc-link" href="#12-merging-and-merge-conflicts">12. Merging and merge conflicts</a>
+<a class="toc-link toc-sub" href="#121-merge-a-feature-branch-into-main">12.1 Merge a feature branch into main</a>
+<a class="toc-link toc-sub" href="#122-common-merge-styles">12.2 Common merge styles</a>
+<a class="toc-link toc-sub" href="#123-what-is-a-merge-conflict">12.3 What is a merge conflict?</a>
+<a class="toc-link toc-sub" href="#124-resolve-a-conflict">12.4 Resolve a conflict</a>
+<a class="toc-link" href="#edit-the-conflicted-files">Edit the conflicted file(s)</a>
+<a class="toc-link" href="#13-working-with-github-remotes">13. Working with GitHub remotes</a>
+<a class="toc-link toc-sub" href="#view-configured-remotes">View configured remotes</a>
+<a class="toc-link toc-sub" href="#add-a-remote">Add a remote</a>
+<a class="toc-link toc-sub" href="#change-a-remote-url">Change a remote URL</a>
+<a class="toc-link toc-sub" href="#rename-a-remote">Rename a remote</a>
+<a class="toc-link toc-sub" href="#remove-a-remote">Remove a remote</a>
+<a class="toc-link toc-sub" href="#connect-an-existing-local-project-to-a-new-github-repository">Connect an existing local project to a new GitHub repository</a>
+<a class="toc-link" href="#14-push-fetch-and-pull">14. Push, fetch and pull</a>
+<a class="toc-link toc-sub" href="#141-push">14.1 Push</a>
+<a class="toc-link toc-sub" href="#142-fetch">14.2 Fetch</a>
+<a class="toc-link toc-sub" href="#143-pull">14.3 Pull</a>
+<a class="toc-link toc-sub" href="#fetch-vs-pull">Fetch vs pull</a>
+<a class="toc-link" href="#15-github-repositories-readme-files-and-pull-requests">15. GitHub repositories, README files and pull requests</a>
+<a class="toc-link toc-sub" href="#151-create-a-github-repository">15.1 Create a GitHub repository</a>
+<a class="toc-link toc-sub" href="#152-what-is-a-readme">15.2 What is a README?</a>
+<a class="toc-link toc-sub" href="#153-what-is-a-pull-request-pr">15.3 What is a pull request (PR)?</a>
+<a class="toc-link" href="#16-forking-and-contributing-to-projects">16. Forking and contributing to projects</a>
+<a class="toc-link toc-sub" href="#typical-fork-workflow">Typical fork workflow</a>
+<a class="toc-link toc-sub" href="#keep-your-fork-updated">Keep your fork updated</a>
+<a class="toc-link" href="#17-undoing-mistakes-safely">17. Undoing mistakes safely</a>
+<a class="toc-link toc-sub" href="#171-discard-unstaged-edits-to-a-file">17.1 Discard unstaged edits to a file</a>
+<a class="toc-link toc-sub" href="#172-unstage-a-file-but-keep-its-edits">17.2 Unstage a file but keep its edits</a>
+<a class="toc-link toc-sub" href="#173-revert-a-commit-safe-for-shared-history">17.3 Revert a commit (safe for shared history)</a>
+<a class="toc-link" href="#resolve-the-conflicted-files">Resolve the conflicted files</a>
+<a class="toc-link toc-sub" href="#174-reset-commits-rewrites-the-current-branch-position">17.4 Reset commits (rewrites the current branch position)</a>
+<a class="toc-link toc-sub" href="#175-recover-a-commit-reference-with-reflog">17.5 Recover a commit reference with reflog</a>
+<a class="toc-link toc-sub" href="#176-amend-vs-revert-vs-reset">17.6 Amend vs revert vs reset</a>
+<a class="toc-link" href="#18-stashing-unfinished-work">18. Stashing unfinished work</a>
+<a class="toc-link toc-sub" href="#save-changes">Save changes</a>
+<a class="toc-link toc-sub" href="#add-a-message">Add a message</a>
+<a class="toc-link toc-sub" href="#list-stashes">List stashes</a>
+<a class="toc-link toc-sub" href="#inspect-a-stash">Inspect a stash</a>
+<a class="toc-link toc-sub" href="#apply-the-latest-stash-and-keep-it">Apply the latest stash and keep it</a>
+<a class="toc-link toc-sub" href="#apply-a-specific-stash">Apply a specific stash</a>
+<a class="toc-link toc-sub" href="#apply-and-remove-the-latest-stash">Apply and remove the latest stash</a>
+<a class="toc-link toc-sub" href="#delete-a-stash">Delete a stash</a>
+<a class="toc-link toc-sub" href="#delete-all-stashes">Delete all stashes</a>
+<a class="toc-link toc-sub" href="#create-a-branch-from-a-stash">Create a branch from a stash</a>
+<a class="toc-link" href="#19-the-gitignore-file">19. The .gitignore file</a>
+<a class="toc-link" href="#environment-variables-and-secrets">Environment variables and secrets</a>
+<a class="toc-link" href="#python">Python</a>
+<a class="toc-link" href="#jupyter">Jupyter</a>
+<a class="toc-link" href="#logs-and-temporary-files">Logs and temporary files</a>
+<a class="toc-link" href="#editor-and-operating-system-files">Editor and operating system files</a>
+<a class="toc-link" href="#local-data-review-before-publishing">Local data - review before publishing</a>
+<a class="toc-link toc-sub" href="#common-pattern-syntax">Common pattern syntax</a>
+<a class="toc-link toc-sub" href="#check-whether-a-file-is-ignored">Check whether a file is ignored</a>
+<a class="toc-link toc-sub" href="#important-gitignore-does-not-untrack-files-already-committed">Important: .gitignore does not untrack files already committed</a>
+<a class="toc-link" href="#20-moving-renaming-and-deleting-files">20. Moving, renaming and deleting files</a>
+<a class="toc-link toc-sub" href="#delete-a-tracked-file">Delete a tracked file</a>
+<a class="toc-link toc-sub" href="#remove-from-git-but-keep-the-local-file">Remove from Git but keep the local file</a>
+<a class="toc-link toc-sub" href="#remove-a-directory-recursively">Remove a directory recursively</a>
+<a class="toc-link toc-sub" href="#rename-or-move-a-file">Rename or move a file</a>
+<a class="toc-link" href="#21-tags-and-releases">21. Tags and releases</a>
+<a class="toc-link toc-sub" href="#create-a-lightweight-tag">Create a lightweight tag</a>
+<a class="toc-link toc-sub" href="#create-an-annotated-tag">Create an annotated tag</a>
+<a class="toc-link toc-sub" href="#tag-a-specific-commit">Tag a specific commit</a>
+<a class="toc-link toc-sub" href="#list-and-inspect-tags">List and inspect tags</a>
+<a class="toc-link toc-sub" href="#push-a-tag">Push a tag</a>
+<a class="toc-link toc-sub" href="#delete-a-local-tag">Delete a local tag</a>
+<a class="toc-link toc-sub" href="#delete-a-remote-tag">Delete a remote tag</a>
+<a class="toc-link" href="#22-rebase-and-cherry-pick">22. Rebase and cherry-pick</a>
+<a class="toc-link toc-sub" href="#221-rebase">22.1 Rebase</a>
+<a class="toc-link" href="#resolve-the-files-then">Resolve the files, then:</a>
+<a class="toc-link toc-sub" href="#interactive-rebase">Interactive rebase</a>
+<a class="toc-link toc-sub" href="#222-cherry-pick">22.2 Cherry-pick</a>
+<a class="toc-link" href="#23-github-collaboration-workflow">23. GitHub collaboration workflow</a>
+<a class="toc-link toc-sub" href="#example-fix-a-sales-report-calculation">Example: fix a sales report calculation</a>
+<a class="toc-link" href="#start-from-an-up-to-date-main-branch">Start from an up-to-date main branch</a>
+<a class="toc-link" href="#create-a-focused-branch">Create a focused branch</a>
+<a class="toc-link" href="#make-changes-to-the-relevant-files">Make changes to the relevant file(s)</a>
+<a class="toc-link" href="#stage-and-inspect">Stage and inspect</a>
+<a class="toc-link" href="#commit">Commit</a>
+<a class="toc-link" href="#publish-the-branch">Publish the branch</a>
+<a class="toc-link toc-sub" href="#pull-request-quality-checklist">Pull request quality checklist</a>
+<a class="toc-link" href="#24-a-data-analysts-git-workflow">24. A data analyst&#x27;s Git workflow</a>
+<a class="toc-link toc-sub" href="#241-what-should-an-analyst-track">24.1 What should an analyst track?</a>
+<a class="toc-link toc-sub" href="#242-example-analytics-project">24.2 Example analytics project</a>
+<a class="toc-link toc-sub" href="#243-example-development-sequence">24.3 Example development sequence</a>
+<a class="toc-link" href="#add-project-documentation-and-scripts">Add project documentation and scripts</a>
+<a class="toc-link" href="#work-on-a-new-analysis">Work on a new analysis</a>
+<a class="toc-link" href="#add-and-validate-the-analysis">Add and validate the analysis</a>
+<a class="toc-link" href="#publish-for-review">Publish for review</a>
+<a class="toc-link toc-sub" href="#244-what-about-excel-and-power-bi-files">24.4 What about Excel and Power BI files?</a>
+<a class="toc-link toc-sub" href="#245-a-reproducible-analysis">24.5 A reproducible analysis</a>
+<a class="toc-link" href="#25-recommended-project-structure">25. Recommended project structure</a>
+<a class="toc-link" href="#26-common-errors-and-troubleshooting">26. Common errors and troubleshooting</a>
+<a class="toc-link toc-sub" href="#fatal-not-a-git-repository">fatal: not a git repository</a>
+<a class="toc-link toc-sub" href="#author-identity-unknown">Author identity unknown</a>
+<a class="toc-link toc-sub" href="#nothing-to-commit-working-tree-clean">nothing to commit, working tree clean</a>
+<a class="toc-link toc-sub" href="#src-refspec-main-does-not-match-any">src refspec main does not match any</a>
+<a class="toc-link toc-sub" href="#remote-origin-already-exists">remote origin already exists</a>
+<a class="toc-link toc-sub" href="#rejected-non-fast-forward">rejected (non-fast-forward)</a>
+<a class="toc-link toc-sub" href="#authentication-failed">Authentication failed</a>
+<a class="toc-link toc-sub" href="#merge-conflict">Merge conflict</a>
+<a class="toc-link toc-sub" href="#accidentally-committed-a-secret">Accidentally committed a secret</a>
+<a class="toc-link" href="#27-best-practices">27. Best practices</a>
+<a class="toc-link toc-sub" href="#repository-habits">Repository habits</a>
+<a class="toc-link toc-sub" href="#commit-habits">Commit habits</a>
+<a class="toc-link toc-sub" href="#branch-habits">Branch habits</a>
+<a class="toc-link toc-sub" href="#safety-habits">Safety habits</a>
+<a class="toc-link" href="#28-command-cheat-sheet">28. Command cheat sheet</a>
+<a class="toc-link toc-sub" href="#setup">Setup</a>
+<a class="toc-link toc-sub" href="#start-and-inspect">Start and inspect</a>
+<a class="toc-link toc-sub" href="#stage-and-commit">Stage and commit</a>
+<a class="toc-link toc-sub" href="#history">History</a>
+<a class="toc-link toc-sub" href="#branch-and-merge">Branch and merge</a>
+<a class="toc-link toc-sub" href="#remote-and-synchronization">Remote and synchronization</a>
+<a class="toc-link toc-sub" href="#undo">Undo</a>
+<a class="toc-link toc-sub" href="#stash">Stash</a>
+<a class="toc-link toc-sub" href="#ignore-move-and-remove">Ignore, move and remove</a>
+<a class="toc-link toc-sub" href="#tags-and-advanced-history">Tags and advanced history</a>
+<a class="toc-link" href="#29-hands-on-exercises">29. Hands-on exercises</a>
+<a class="toc-link toc-sub" href="#exercise-1-create-a-repository">Exercise 1: Create a repository</a>
+<a class="toc-link toc-sub" href="#exercise-2-understand-staging">Exercise 2: Understand staging</a>
+<a class="toc-link toc-sub" href="#exercise-3-inspect-changes">Exercise 3: Inspect changes</a>
+<a class="toc-link toc-sub" href="#exercise-4-create-and-merge-a-branch">Exercise 4: Create and merge a branch</a>
+<a class="toc-link toc-sub" href="#exercise-5-practice-a-conflict">Exercise 5: Practice a conflict</a>
+<a class="toc-link toc-sub" href="#exercise-6-connect-to-github">Exercise 6: Connect to GitHub</a>
+<a class="toc-link toc-sub" href="#exercise-7-use-gitignore">Exercise 7: Use .gitignore</a>
+<a class="toc-link toc-sub" href="#exercise-8-recover-safely">Exercise 8: Recover safely</a>
+<a class="toc-link" href="#30-knowledge-check">30. Knowledge check</a>
+<a class="toc-link toc-sub" href="#answers">Answers</a>
+<a class="toc-link" href="#31-learning-roadmap-and-references">31. Learning roadmap and references</a>
+<a class="toc-link toc-sub" href="#suggested-learning-sequence">Suggested learning sequence</a>
+<a class="toc-link toc-sub" href="#official-learning-resources">Official learning resources</a>
+<a class="toc-link" href="#final-checklist">Final checklist</a>
+      </nav>
+    </aside>
+    <main class="content" id="main-content">
+      <h1 id="version-control-with-git-github-complete-tutorial">Version Control with Git &amp; GitHub — Complete Tutorial</h1>
+<blockquote>
+<p>A practical, beginner-to-intermediate guide for learning version control and applying it to data analytics projects.</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-learning-goals">Learning goals</a></li>
+<li><a href="#2-what-is-version-control">What is version control?</a></li>
+<li><a href="#3-git-vs-github">Git vs GitHub</a></li>
+<li><a href="#4-how-git-works">How Git works</a></li>
+<li><a href="#5-install-git">Install Git</a></li>
+<li><a href="#6-configure-git">Configure Git</a></li>
+<li><a href="#7-create-your-first-repository">Create your first repository</a></li>
+<li><a href="#8-the-daily-git-workflow">The daily Git workflow</a></li>
+<li><a href="#9-staging-and-commits">Staging and commits</a></li>
+<li><a href="#10-inspect-changes-and-history">Inspect changes and history</a></li>
+<li><a href="#11-branches">Branches</a></li>
+<li><a href="#12-merging-and-merge-conflicts">Merging and merge conflicts</a></li>
+<li><a href="#13-working-with-github-remotes">Working with GitHub remotes</a></li>
+<li><a href="#14-push-fetch-and-pull">Push, fetch and pull</a></li>
+<li><a href="#15-github-repositories-readme-files-and-pull-requests">GitHub repositories, README files and pull requests</a></li>
+<li><a href="#16-forking-and-contributing-to-projects">Forking and contributing to projects</a></li>
+<li><a href="#17-undoing-mistakes-safely">Undoing mistakes safely</a></li>
+<li><a href="#18-stashing-unfinished-work">Stashing unfinished work</a></li>
+<li><a href="#19-the-gitignore-file">The <code>.gitignore</code> file</a></li>
+<li><a href="#20-moving-renaming-and-deleting-files">Moving, renaming and deleting files</a></li>
+<li><a href="#21-tags-and-releases">Tags and releases</a></li>
+<li><a href="#22-rebase-and-cherry-pick">Rebase and cherry-pick</a></li>
+<li><a href="#23-github-collaboration-workflow">GitHub collaboration workflow</a></li>
+<li><a href="#24-a-data-analysts-git-workflow">A data analyst's Git workflow</a></li>
+<li><a href="#25-recommended-project-structure">Recommended project structure</a></li>
+<li><a href="#26-common-errors-and-troubleshooting">Common errors and troubleshooting</a></li>
+<li><a href="#27-best-practices">Best practices</a></li>
+<li><a href="#28-command-cheat-sheet">Command cheat sheet</a></li>
+<li><a href="#29-hands-on-exercises">Hands-on exercises</a></li>
+<li><a href="#30-knowledge-check">Knowledge check</a></li>
+<li><a href="#31-learning-roadmap-and-references">Learning roadmap and references</a></li>
+</ol>
+<hr />
+<h2 id="1-learning-goals">1. Learning goals</h2>
+<p>By the end of this tutorial, you should be able to:</p>
+<ul>
+<li>Explain why version control matters and distinguish Git from GitHub.</li>
+<li>Install Git and configure your identity.</li>
+<li>Create, clone and manage repositories.</li>
+<li>Understand the working directory, staging area and commit history.</li>
+<li>Write useful commits and inspect changes.</li>
+<li>Create branches, merge work and resolve basic conflicts.</li>
+<li>Connect a local repository to GitHub and synchronize changes.</li>
+<li>Use pull requests and forks to collaborate.</li>
+<li>Recover from common mistakes using restore, revert, reset and reflog.</li>
+<li>Use stash, tags and <code>.gitignore</code>.</li>
+<li>Apply Git to SQL scripts, Python notebooks, Power BI documentation, Excel analysis and portfolio projects.</li>
+</ul>
+<p><strong>Suggested prerequisite:</strong> basic familiarity with folders, files and using a terminal. You do not need to be an experienced programmer.</p>
+<hr />
+<h2 id="2-what-is-version-control">2. What is version control?</h2>
+<p>Version control is a system for recording changes to files over time. It helps you answer questions such as:</p>
+<ul>
+<li>What changed?</li>
+<li>When did it change?</li>
+<li>Who made the change?</li>
+<li>Why was it changed?</li>
+<li>Which version was working before the latest edit?</li>
+</ul>
+<p>Imagine maintaining a sales analysis project. You edit a SQL query, update a Python cleaning script and revise a dashboard description. Without version control, you might save files such as:</p>
+<pre><code class="language-text">analysis_final.xlsx
+analysis_final_v2.xlsx
+analysis_final_latest.xlsx
+analysis_final_latest_revised.xlsx
+</code></pre>
+<p>This quickly becomes confusing. A version control system keeps a meaningful history and lets you return to earlier project states.</p>
+<h3 id="why-version-control-is-useful">Why version control is useful</h3>
+<ol>
+<li><strong>History:</strong> see how a project evolved.</li>
+<li><strong>Recovery:</strong> restore or reverse changes when something breaks.</li>
+<li><strong>Collaboration:</strong> multiple people can work on a project.</li>
+<li><strong>Experimentation:</strong> develop a feature on a separate branch without destabilizing the main version.</li>
+<li><strong>Accountability:</strong> commits record an author, timestamp and message.</li>
+<li><strong>Reproducibility:</strong> keep analysis scripts and documentation in a traceable state.</li>
+</ol>
+<p>Version control is useful beyond software development. Analysts can track SQL scripts, Python code, documentation, project configuration and small text-based datasets.</p>
+<blockquote>
+<p>Git is excellent for text-based files. Large binary files such as <code>.pbix</code>, <code>.xlsx</code> and images do not merge like source code. Consider file size, privacy and the team's storage policy before tracking them.</p>
+</blockquote>
+<hr />
+<h2 id="3-git-vs-github">3. Git vs GitHub</h2>
+<h3 id="git">Git</h3>
+<p>Git is a <strong>distributed version control system</strong>. It runs on your computer and records project history in a repository.</p>
+<p>Most everyday Git operations—checking status, staging, committing, branching and viewing history—work locally.</p>
+<h3 id="github">GitHub</h3>
+<p>GitHub is an online platform for hosting Git repositories. It adds collaboration features such as:</p>
+<ul>
+<li>Remote repository hosting</li>
+<li>Pull requests and code reviews</li>
+<li>Issues and project discussions</li>
+<li>Branch protection and access controls</li>
+<li>Releases</li>
+<li>Automation through GitHub Actions</li>
+</ul>
+<p>Git can also work with other hosting platforms, including GitLab and Bitbucket.</p>
+<table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Git</td>
+  <td>Version control software</td>
+</tr>
+<tr>
+  <td>GitHub</td>
+  <td>Online service for hosting Git repositories and collaborating</td>
+</tr>
+<tr>
+  <td>Repository (repo)</td>
+  <td>Project folder and its tracked history</td>
+</tr>
+<tr>
+  <td>Local repository</td>
+  <td>Repository on your computer</td>
+</tr>
+<tr>
+  <td>Remote repository</td>
+  <td>Repository hosted elsewhere, such as GitHub</td>
+</tr>
+<tr>
+  <td>Commit</td>
+  <td>A saved snapshot in project history</td>
+</tr>
+<tr>
+  <td>Push</td>
+  <td>Send local commits to a remote</td>
+</tr>
+<tr>
+  <td>Fetch</td>
+  <td>Download remote updates without integrating them</td>
+</tr>
+<tr>
+  <td>Pull</td>
+  <td>Fetch and integrate remote updates</td>
+</tr>
+<tr>
+  <td>Clone</td>
+  <td>Copy a remote repository, including its history</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remember:</strong> <code>commit</code> does not upload work to GitHub. <code>push</code> does.</p>
+<hr />
+<h2 id="4-how-git-works">4. How Git works</h2>
+<p>Git's everyday workflow has three important areas:</p>
+<pre><code class="language-text">Working directory  -&gt;  Staging area  -&gt;  Local repository  -&gt;  Remote repository
+     edit files          git add           git commit             git push
+</code></pre>
+<h3 id="41-working-directory">4.1 Working directory</h3>
+<p>The files and folders you see and edit on your computer. Changes here are not automatically included in the next commit.</p>
+<h3 id="42-staging-area-index">4.2 Staging area (index)</h3>
+<p>A preparation area. You choose which changes should go into the next commit with <code>git add</code>.</p>
+<p>Staging is useful when you have made several unrelated changes but want to save them as separate logical commits.</p>
+<h3 id="43-local-repository">4.3 Local repository</h3>
+<p>Git stores commits and project history in the hidden <code>.git</code> directory. A commit records a snapshot of the staged project state and metadata.</p>
+<h3 id="44-remote-repository">4.4 Remote repository</h3>
+<p>A copy hosted on a service such as GitHub. You share commits with it using <code>push</code>, and receive other people's commits using <code>fetch</code> or <code>pull</code>.</p>
+<h3 id="the-core-cycle">The core cycle</h3>
+<pre><code class="language-bash"># 1. Inspect your project
+git status
+
+# 2. Stage selected changes
+git add analysis.sql
+
+# 3. Review what is staged
+git diff --staged
+
+# 4. Save a commit locally
+git commit -m &quot;Add monthly sales query&quot;
+
+# 5. Share committed work
+git push
+</code></pre>
+<p>Git tracks content and history; it does not simply make a separate full folder copy for every commit.</p>
+<hr />
+<h2 id="5-install-git">5. Install Git</h2>
+<p>Download Git from the official website:</p>
+<ul>
+<li><a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></li>
+</ul>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Download the Windows installer.</li>
+<li>Run the installer.</li>
+<li>The recommended settings are suitable for most beginners.</li>
+<li>Ensure Git is available from the terminal. Git Bash is also installed with the standard Windows installer.</li>
+<li>Open Git Bash, PowerShell or Windows Terminal.</li>
+</ol>
+<h3 id="macos">macOS</h3>
+<p>With Homebrew:</p>
+<pre><code class="language-bash">brew install git
+</code></pre>
+<p>Alternatively, use the installer linked from the official Git website.</p>
+<h3 id="linux-ubuntudebian">Linux (Ubuntu/Debian)</h3>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git
+</code></pre>
+<h3 id="verify-the-installation">Verify the installation</h3>
+<pre><code class="language-bash">git --version
+</code></pre>
+<p>You should see an installed Git version, for example:</p>
+<pre><code class="language-text">git version 2.x.x
+</code></pre>
+<p>If the command is not recognized, restart the terminal. On Windows, check that Git was added to PATH during installation.</p>
+<hr />
+<h2 id="6-configure-git">6. Configure Git</h2>
+<p>Git records an author name and email address in commits. Set these before making your first commit.</p>
+<pre><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+</code></pre>
+<p>Use the email address associated with your GitHub account if you want your commits to be associated with that account. GitHub also offers a private <code>noreply</code> email address.</p>
+<h3 id="view-configuration">View configuration</h3>
+<pre><code class="language-bash">git config --list
+git config user.name
+git config user.email
+</code></pre>
+<h3 id="configuration-levels">Configuration levels</h3>
+<table>
+<thead>
+<tr>
+  <th>Level</th>
+  <th>Command</th>
+  <th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>System</td>
+  <td><code>git config --system</code></td>
+  <td>All users on the computer</td>
+</tr>
+<tr>
+  <td>Global</td>
+  <td><code>git config --global</code></td>
+  <td>Your user account</td>
+</tr>
+<tr>
+  <td>Local</td>
+  <td><code>git config --local</code></td>
+  <td>Current repository only</td>
+</tr>
+</tbody>
+</table>
+<p>Local configuration takes precedence over global configuration, which takes precedence over system configuration.</p>
+<p>Set a default branch name for new repositories:</p>
+<pre><code class="language-bash">git config --global init.defaultBranch main
+</code></pre>
+<p>Set Visual Studio Code as the editor (if installed):</p>
+<pre><code class="language-bash">git config --global core.editor &quot;code --wait&quot;
+</code></pre>
+<p>Remove a configuration value:</p>
+<pre><code class="language-bash">git config --global --unset user.name
+</code></pre>
+<hr />
+<h2 id="7-create-your-first-repository">7. Create your first repository</h2>
+<p>A repository is a folder whose project history is tracked by Git.</p>
+<h3 id="step-1-create-a-project-folder">Step 1: Create a project folder</h3>
+<pre><code class="language-bash">mkdir git-practice
+cd git-practice
+</code></pre>
+<p><code>mkdir</code> creates a directory; <code>cd</code> moves into it.</p>
+<h3 id="step-2-initialize-git">Step 2: Initialize Git</h3>
+<pre><code class="language-bash">git init
+</code></pre>
+<p>Git creates a hidden <code>.git</code> directory. Do not manually edit or delete this directory.</p>
+<h3 id="step-3-check-the-repository">Step 3: Check the repository</h3>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>Git reports the current branch and any untracked or modified files.</p>
+<h3 id="step-4-create-a-file">Step 4: Create a file</h3>
+<p>For example, create <code>notes.md</code> using your editor and add:</p>
+<pre><code class="language-markdown"># My Git Practice
+
+I am learning version control.
+</code></pre>
+<h3 id="step-5-check-status-again">Step 5: Check status again</h3>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>The new file is shown as untracked. Git can see it, but it is not yet part of the repository history.</p>
+<h3 id="step-6-stage-and-commit">Step 6: Stage and commit</h3>
+<pre><code class="language-bash">git add notes.md
+git commit -m &quot;Add learning notes&quot;
+</code></pre>
+<h3 id="step-7-view-history">Step 7: View history</h3>
+<pre><code class="language-bash">git log --oneline
+</code></pre>
+<p>You have created your first commit.</p>
+<h3 id="clone-an-existing-repository">Clone an existing repository</h3>
+<p>If a project already exists on GitHub, use <code>git clone</code> instead of <code>git init</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/OWNER/REPOSITORY.git
+cd REPOSITORY
+</code></pre>
+<p>Clone downloads the repository and its available history and configures a remote named <code>origin</code>.</p>
+<hr />
+<h2 id="8-the-daily-git-workflow">8. The daily Git workflow</h2>
+<p>A reliable routine is:</p>
+<ol>
+<li>Check which branch you are on.</li>
+<li>Get the latest shared changes.</li>
+<li>Edit files.</li>
+<li>Inspect changes.</li>
+<li>Stage only the intended files.</li>
+<li>Review the staged changes.</li>
+<li>Commit with a clear message.</li>
+<li>Push commits to the remote.</li>
+</ol>
+<p>Useful commands:</p>
+<pre><code class="language-bash">git status
+git branch --show-current
+git pull
+git diff
+git add &lt;file&gt;
+git diff --staged
+git commit -m &quot;Describe the change&quot;
+git push
+</code></pre>
+<p>Do not blindly stage everything. Check <code>git status</code> first, especially when working with data, credentials or generated files.</p>
+<hr />
+<h2 id="9-staging-and-commits">9. Staging and commits</h2>
+<h3 id="91-stage-a-single-file">9.1 Stage a single file</h3>
+<pre><code class="language-bash">git add analysis.sql
+</code></pre>
+<h3 id="92-stage-several-files">9.2 Stage several files</h3>
+<pre><code class="language-bash">git add analysis.sql README.md
+</code></pre>
+<h3 id="93-stage-all-changes">9.3 Stage all changes</h3>
+<pre><code class="language-bash">git add -A
+</code></pre>
+<p>This stages additions, modifications and deletions throughout the working tree.</p>
+<p><code>git add .</code> stages changes under the current directory and below it. <code>git add -A</code> is a useful explicit choice when you intend to stage all repository changes.</p>
+<h3 id="94-unstage-a-file">9.4 Unstage a file</h3>
+<p>If you staged something by mistake:</p>
+<pre><code class="language-bash">git restore --staged analysis.sql
+</code></pre>
+<p>This removes it from the staging area but keeps your edits in the working directory.</p>
+<h3 id="95-commit-staged-changes">9.5 Commit staged changes</h3>
+<pre><code class="language-bash">git commit -m &quot;Add customer retention analysis&quot;
+</code></pre>
+<p>A commit is a named checkpoint in project history. It includes the staged state, author information, timestamp and commit message.</p>
+<h3 id="96-commit-tracked-changes-without-an-explicit-add">9.6 Commit tracked changes without an explicit add</h3>
+<pre><code class="language-bash">git commit -a -m &quot;Update existing SQL query&quot;
+</code></pre>
+<p>This automatically stages modifications and deletions to already tracked files. It does <strong>not</strong> include new untracked files.</p>
+<h3 id="97-amend-the-latest-commit">9.7 Amend the latest commit</h3>
+<pre><code class="language-bash">git commit --amend
+</code></pre>
+<p>This lets you edit the latest commit message or include additional staged changes. Avoid amending a commit that has already been shared unless you understand the consequences and have coordinated with collaborators: amending replaces the commit with a new one.</p>
+<h3 id="writing-good-commit-messages">Writing good commit messages</h3>
+<p>A good message explains the change, not merely that a change happened.</p>
+<table>
+<thead>
+<tr>
+  <th>Weak message</th>
+  <th>Better message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>update</code></td>
+  <td><code>Update monthly revenue query</code></td>
+</tr>
+<tr>
+  <td><code>changes</code></td>
+  <td><code>Add missing customer segment column</code></td>
+</tr>
+<tr>
+  <td><code>final</code></td>
+  <td><code>Document dashboard KPI definitions</code></td>
+</tr>
+<tr>
+  <td><code>fix</code></td>
+  <td><code>Fix null handling in sales cleaning script</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keep commits focused on one logical change.</p>
+<hr />
+<h2 id="10-inspect-changes-and-history">10. Inspect changes and history</h2>
+<h3 id="101-check-status">10.1 Check status</h3>
+<pre><code class="language-bash">git status
+git status --short
+</code></pre>
+<p>Short status is useful for a compact view of changed files.</p>
+<h3 id="102-view-unstaged-changes">10.2 View unstaged changes</h3>
+<pre><code class="language-bash">git diff
+</code></pre>
+<p>Shows changes in the working directory that have not been staged.</p>
+<h3 id="103-view-staged-changes">10.3 View staged changes</h3>
+<pre><code class="language-bash">git diff --staged
+</code></pre>
+<p>Shows what will be included in the next commit.</p>
+<h3 id="104-compare-two-commits">10.4 Compare two commits</h3>
+<pre><code class="language-bash">git diff &lt;commit-1&gt; &lt;commit-2&gt;
+</code></pre>
+<p>For example:</p>
+<pre><code class="language-bash">git diff HEAD~1 HEAD
+</code></pre>
+<p><code>HEAD~1</code> means the parent of the current commit.</p>
+<h3 id="105-view-commit-history">10.5 View commit history</h3>
+<pre><code class="language-bash">git log
+git log --oneline
+git log --oneline --graph --decorate --all
+</code></pre>
+<p>The graph view is especially useful when branches have diverged.</p>
+<h3 id="106-inspect-a-commit">10.6 Inspect a commit</h3>
+<pre><code class="language-bash">git show &lt;commit-hash&gt;
+</code></pre>
+<p>Shows commit metadata and its changes.</p>
+<h3 id="107-filter-history">10.7 Filter history</h3>
+<pre><code class="language-bash">git log --author=&quot;Your Name&quot;
+git log --since=&quot;2 weeks ago&quot;
+git log --stat
+</code></pre>
+<h3 id="108-find-who-last-changed-each-line">10.8 Find who last changed each line</h3>
+<pre><code class="language-bash">git blame analysis.sql
+git blame -L 10,25 analysis.sql
+</code></pre>
+<p><code>git blame</code> identifies the last commit that changed each line. It is a history investigation tool, not a way to assign fault.</p>
+<hr />
+<h2 id="11-branches">11. Branches</h2>
+<p>A branch is an independent line of development. Branches let you work on a feature, experiment or fix without immediately changing the main branch.</p>
+<p>A common convention is:</p>
+<ul>
+<li><code>main</code>: stable project version</li>
+<li><code>feature/...</code>: new functionality or analysis</li>
+<li><code>fix/...</code>: bug fixes</li>
+<li><code>docs/...</code>: documentation changes</li>
+</ul>
+<h3 id="list-branches">List branches</h3>
+<pre><code class="language-bash">git branch
+git branch -a
+</code></pre>
+<h3 id="create-a-branch">Create a branch</h3>
+<pre><code class="language-bash">git branch feature-sales-analysis
+</code></pre>
+<h3 id="create-and-switch-in-one-command">Create and switch in one command</h3>
+<pre><code class="language-bash">git switch -c feature-sales-analysis
+</code></pre>
+<h3 id="switch-branches">Switch branches</h3>
+<pre><code class="language-bash">git switch main
+git switch feature-sales-analysis
+</code></pre>
+<p>Older tutorials may use <code>git checkout</code>. The modern <code>git switch</code> command is clearer for branch switching.</p>
+<h3 id="rename-a-branch">Rename a branch</h3>
+<pre><code class="language-bash">git branch -m old-name new-name
+</code></pre>
+<h3 id="delete-a-merged-local-branch">Delete a merged local branch</h3>
+<pre><code class="language-bash">git branch -d feature-sales-analysis
+</code></pre>
+<p>Force deletion (<code>-D</code>) can discard a branch that Git does not consider safely merged. Use it only after checking that you no longer need the work.</p>
+<h3 id="delete-a-remote-branch">Delete a remote branch</h3>
+<pre><code class="language-bash">git push origin --delete feature-sales-analysis
+</code></pre>
+<h3 id="typical-branch-example">Typical branch example</h3>
+<pre><code class="language-bash">git switch main
+git pull
+git switch -c feature-customer-segmentation
+
+# Edit files, then:
+git add .
+git commit -m &quot;Add customer segmentation analysis&quot;
+git push -u origin feature-customer-segmentation
+</code></pre>
+<p>The <code>-u</code> option sets the upstream tracking branch so later <code>git push</code> and <code>git pull</code> commands can usually omit the remote and branch names.</p>
+<hr />
+<h2 id="12-merging-and-merge-conflicts">12. Merging and merge conflicts</h2>
+<p>Merging combines changes from one branch into another.</p>
+<h3 id="121-merge-a-feature-branch-into-main">12.1 Merge a feature branch into main</h3>
+<p>First switch to the destination branch, then merge:</p>
+<pre><code class="language-bash">git switch main
+git pull
+git merge feature-sales-analysis
+</code></pre>
+<p>After a successful merge, the feature branch can usually be deleted:</p>
+<pre><code class="language-bash">git branch -d feature-sales-analysis
+</code></pre>
+<h3 id="122-common-merge-styles">12.2 Common merge styles</h3>
+<pre><code class="language-bash">git merge feature-branch
+git merge --no-ff feature-branch
+git merge --squash feature-branch
+</code></pre>
+<ul>
+<li><strong>Fast-forward:</strong> Git moves the destination branch pointer forward when history allows it.</li>
+<li><strong>No fast-forward:</strong> creates a merge commit even when fast-forwarding is possible.</li>
+<li><strong>Squash:</strong> stages the combined changes as one new change; you then create a commit.</li>
+</ul>
+<h3 id="123-what-is-a-merge-conflict">12.3 What is a merge conflict?</h3>
+<p>A conflict occurs when Git cannot automatically combine changes—for example, when two branches edit the same lines differently.</p>
+<p>Git marks the conflicted area in the file:</p>
+<pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Revenue = Sales - Returns
+=======
+Revenue = Sales
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch
+</code></pre>
+<p>These markers indicate the competing versions. They are not valid final content and must be removed.</p>
+<h3 id="124-resolve-a-conflict">12.4 Resolve a conflict</h3>
+<ol>
+<li>Run <code>git status</code> to identify conflicted files.</li>
+<li>Open each file.</li>
+<li>Decide what the correct combined content should be.</li>
+<li>Remove conflict markers.</li>
+<li>Save and test the file.</li>
+<li>Stage the resolved file.</li>
+<li>Complete the merge commit if Git has not completed it automatically.</li>
+</ol>
+<pre><code class="language-bash">git status
+# Edit the conflicted file(s)
+git add analysis.sql
+git commit
+</code></pre>
+<p>To cancel an in-progress merge:</p>
+<pre><code class="language-bash">git merge --abort
+</code></pre>
+<p><strong>Important:</strong> do not choose “ours” or “theirs” blindly. In an analytics project, one branch may contain an important business-rule correction.</p>
+<hr />
+<h2 id="13-working-with-github-remotes">13. Working with GitHub remotes</h2>
+<p>A remote is a named reference to another repository.</p>
+<p>The common remote name is <code>origin</code>.</p>
+<h3 id="view-configured-remotes">View configured remotes</h3>
+<pre><code class="language-bash">git remote -v
+</code></pre>
+<h3 id="add-a-remote">Add a remote</h3>
+<pre><code class="language-bash">git remote add origin https://github.com/USERNAME/REPOSITORY.git
+</code></pre>
+<h3 id="change-a-remote-url">Change a remote URL</h3>
+<pre><code class="language-bash">git remote set-url origin https://github.com/USERNAME/REPOSITORY.git
+</code></pre>
+<h3 id="rename-a-remote">Rename a remote</h3>
+<pre><code class="language-bash">git remote rename origin upstream
+</code></pre>
+<h3 id="remove-a-remote">Remove a remote</h3>
+<pre><code class="language-bash">git remote remove origin
+</code></pre>
+<p>Removing a remote does not delete the online repository or your local commits. It only removes that remote reference from the local configuration.</p>
+<h3 id="connect-an-existing-local-project-to-a-new-github-repository">Connect an existing local project to a new GitHub repository</h3>
+<p>Create an empty repository on GitHub first, then:</p>
+<pre><code class="language-bash">git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git branch -M main
+git push -u origin main
+</code></pre>
+<p>If GitHub created a README, license or other initial commit, the remote may already have history. In that case, fetch and integrate the remote history before pushing rather than overwriting it.</p>
+<hr />
+<h2 id="14-push-fetch-and-pull">14. Push, fetch and pull</h2>
+<p>These commands synchronize local and remote repositories.</p>
+<h3 id="141-push">14.1 Push</h3>
+<p>Push uploads local commits to a remote:</p>
+<pre><code class="language-bash">git push
+git push -u origin main
+git push origin feature-sales-analysis
+</code></pre>
+<p>The first push of a new branch often uses <code>-u</code> to establish tracking.</p>
+<h3 id="142-fetch">14.2 Fetch</h3>
+<p>Fetch downloads remote references and objects but does not merge them into your current branch or change your working files:</p>
+<pre><code class="language-bash">git fetch
+git fetch origin
+</code></pre>
+<p>Inspect what arrived:</p>
+<pre><code class="language-bash">git log --oneline HEAD..origin/main
+git diff HEAD origin/main
+</code></pre>
+<h3 id="143-pull">14.3 Pull</h3>
+<p>Pull fetches remote updates and integrates them into the current branch:</p>
+<pre><code class="language-bash">git pull
+git pull origin main
+</code></pre>
+<p>Conceptually, pull is fetch plus an integration step (commonly merge; it can be configured to rebase).</p>
+<h3 id="fetch-vs-pull">Fetch vs pull</h3>
+<table>
+<thead>
+<tr>
+  <th>Command</th>
+  <th style="text-align:right">Downloads remote updates</th>
+  <th style="text-align:right">Integrates into current branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>git fetch</code></td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">No</td>
+</tr>
+<tr>
+  <td><code>git pull</code></td>
+  <td style="text-align:right">Yes</td>
+  <td style="text-align:right">Yes</td>
+</tr>
+</tbody>
+</table>
+<p>A cautious routine is to fetch, inspect, then merge:</p>
+<pre><code class="language-bash">git fetch origin
+git log --oneline HEAD..origin/main
+git diff HEAD origin/main
+git merge origin/main
+</code></pre>
+<hr />
+<h2 id="15-github-repositories-readme-files-and-pull-requests">15. GitHub repositories, README files and pull requests</h2>
+<h3 id="151-create-a-github-repository">15.1 Create a GitHub repository</h3>
+<ol>
+<li>Sign in to <a href="https://github.com/">https://github.com/</a>.</li>
+<li>Select <strong>New repository</strong>.</li>
+<li>Enter a repository name and description.</li>
+<li>Choose public or private visibility.</li>
+<li>Add a README if appropriate.</li>
+<li>Add a <code>.gitignore</code> template if relevant.</li>
+<li>Choose a license if you intend to publish reusable work.</li>
+<li>Create the repository.</li>
+</ol>
+<p>A <strong>public</strong> repository can be viewed by anyone. A <strong>private</strong> repository restricts access to authorized people. Do not publish confidential business data merely because a repository is private.</p>
+<h3 id="152-what-is-a-readme">15.2 What is a README?</h3>
+<p>A <code>README.md</code> is the front page of a repository. It commonly explains:</p>
+<ul>
+<li>What the project does</li>
+<li>Why it exists</li>
+<li>What tools are used</li>
+<li>How folders are organized</li>
+<li>How to run or reproduce the work</li>
+<li>What results or deliverables are included</li>
+<li>Data sources, limitations and contact or contribution information</li>
+</ul>
+<p>GitHub renders Markdown files such as <code>README.md</code>.</p>
+<h3 id="153-what-is-a-pull-request-pr">15.3 What is a pull request (PR)?</h3>
+<p>A pull request proposes merging changes from one branch into another. It gives collaborators a place to:</p>
+<ul>
+<li>Review a diff</li>
+<li>Ask questions</li>
+<li>Suggest improvements</li>
+<li>Run automated checks</li>
+<li>Approve and merge the work</li>
+</ul>
+<p>A typical PR flow:</p>
+<ol>
+<li>Push a feature branch.</li>
+<li>Open the repository on GitHub.</li>
+<li>Select <strong>Compare &amp; pull request</strong> (or open a pull request manually).</li>
+<li>Choose the base branch (often <code>main</code>) and compare branch.</li>
+<li>Write a descriptive title and summary.</li>
+<li>Explain testing and any relevant screenshots or results.</li>
+<li>Request reviewers.</li>
+<li>Address feedback by committing and pushing more changes to the same branch.</li>
+<li>Merge after approval and required checks.</li>
+<li>Delete the feature branch if it is no longer needed.</li>
+</ol>
+<p>A PR is a collaboration and review process; it is not the same thing as a Git commit.</p>
+<hr />
+<h2 id="16-forking-and-contributing-to-projects">16. Forking and contributing to projects</h2>
+<p>A <strong>fork</strong> is a GitHub-hosted copy of someone else's repository under your account. It is useful when you do not have permission to push directly to the original repository.</p>
+<p>A <strong>clone</strong> is the local copy on your computer.</p>
+<h3 id="typical-fork-workflow">Typical fork workflow</h3>
+<ol>
+<li>Open the original GitHub repository.</li>
+<li>Click <strong>Fork</strong>.</li>
+<li>Clone your fork:</li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/YOUR-USERNAME/PROJECT.git
+cd PROJECT
+</code></pre>
+<ol start="4">
+<li>Add the original repository as <code>upstream</code>:</li>
+</ol>
+<pre><code class="language-bash">git remote add upstream https://github.com/ORIGINAL-OWNER/PROJECT.git
+git remote -v
+</code></pre>
+<p>Common convention:</p>
+<ul>
+<li><code>origin</code>: your fork (you can push to it)</li>
+<li><code>upstream</code>: original project (usually fetch from it)</li>
+</ul>
+<ol start="5">
+<li>Create a branch:</li>
+</ol>
+<pre><code class="language-bash">git switch -c docs/improve-readme
+</code></pre>
+<ol start="6">
+<li>Make and commit your changes:</li>
+</ol>
+<pre><code class="language-bash">git add README.md
+git commit -m &quot;Improve project documentation&quot;
+</code></pre>
+<ol start="7">
+<li>Push to your fork:</li>
+</ol>
+<pre><code class="language-bash">git push -u origin docs/improve-readme
+</code></pre>
+<ol start="8">
+<li>Open a pull request from your fork's branch to the original repository.</li>
+</ol>
+<h3 id="keep-your-fork-updated">Keep your fork updated</h3>
+<pre><code class="language-bash">git fetch upstream
+git switch main
+git merge upstream/main
+git push origin main
+</code></pre>
+<p>Follow the original project's contribution instructions. Some projects use <code>master</code> or another default branch instead of <code>main</code>.</p>
+<hr />
+<h2 id="17-undoing-mistakes-safely">17. Undoing mistakes safely</h2>
+<p>Undo commands differ in what they change. Before running one, inspect:</p>
+<pre><code class="language-bash">git status
+git log --oneline --decorate -5
+git diff
+git diff --staged
+</code></pre>
+<h3 id="171-discard-unstaged-edits-to-a-file">17.1 Discard unstaged edits to a file</h3>
+<pre><code class="language-bash">git restore analysis.sql
+</code></pre>
+<p>This replaces the working file with its staged version (or the current commit version if there is no staged version). Uncommitted edits discarded this way are not recoverable through normal Git history. Use carefully.</p>
+<h3 id="172-unstage-a-file-but-keep-its-edits">17.2 Unstage a file but keep its edits</h3>
+<pre><code class="language-bash">git restore --staged analysis.sql
+</code></pre>
+<h3 id="173-revert-a-commit-safe-for-shared-history">17.3 Revert a commit (safe for shared history)</h3>
+<pre><code class="language-bash">git revert &lt;commit-hash&gt;
+git revert HEAD
+</code></pre>
+<p>Revert creates a new commit that reverses the changes from an earlier commit. This preserves existing history and is generally the safer option for commits already shared with others.</p>
+<p>If a revert has conflicts, resolve them and continue:</p>
+<pre><code class="language-bash">git status
+# Resolve the conflicted files
+git add &lt;file&gt;
+git revert --continue
+</code></pre>
+<p>Cancel an in-progress revert:</p>
+<pre><code class="language-bash">git revert --abort
+</code></pre>
+<h3 id="174-reset-commits-rewrites-the-current-branch-position">17.4 Reset commits (rewrites the current branch position)</h3>
+<pre><code class="language-bash">git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Mode</th>
+  <th>Commit pointer</th>
+  <th>Staging area</th>
+  <th>Working files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>--soft</code></td>
+  <td>Moves back</td>
+  <td>Keeps changes staged</td>
+  <td>Keeps changes</td>
+</tr>
+<tr>
+  <td><code>--mixed</code> (default)</td>
+  <td>Moves back</td>
+  <td>Unstages changes</td>
+  <td>Keeps changes</td>
+</tr>
+<tr>
+  <td><code>--hard</code></td>
+  <td>Moves back</td>
+  <td>Resets</td>
+  <td>Discards tracked changes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Warning:</strong> <code>git reset --hard</code> can permanently discard uncommitted work. Do not use it casually. Avoid resetting commits that teammates may already have based work on.</p>
+<h3 id="175-recover-a-commit-reference-with-reflog">17.5 Recover a commit reference with reflog</h3>
+<pre><code class="language-bash">git reflog
+</code></pre>
+<p>The reflog records recent movements of local references such as <code>HEAD</code>. If a commit seems lost after a reset, identify its hash in the reflog and inspect it:</p>
+<pre><code class="language-bash">git show &lt;commit-hash&gt;
+</code></pre>
+<p>You can create a recovery branch at that commit:</p>
+<pre><code class="language-bash">git branch recovery &lt;commit-hash&gt;
+</code></pre>
+<p>Reflog is local and entries eventually expire; it is not a substitute for backups.</p>
+<h3 id="176-amend-vs-revert-vs-reset">17.6 Amend vs revert vs reset</h3>
+<ul>
+<li><strong>Amend:</strong> correct the latest local commit.</li>
+<li><strong>Revert:</strong> undo an earlier commit by adding a new commit; preferred for shared history.</li>
+<li><strong>Reset:</strong> move the current branch pointer; mainly for local history cleanup.</li>
+<li><strong>Restore:</strong> discard or unstage file-level changes.</li>
+</ul>
+<hr />
+<h2 id="18-stashing-unfinished-work">18. Stashing unfinished work</h2>
+<p>A stash temporarily stores tracked changes so you can switch tasks without making a work-in-progress commit.</p>
+<h3 id="save-changes">Save changes</h3>
+<pre><code class="language-bash">git stash
+</code></pre>
+<p>By default, tracked staged and unstaged changes are included. New untracked files are not included unless you use:</p>
+<pre><code class="language-bash">git stash -u
+</code></pre>
+<h3 id="add-a-message">Add a message</h3>
+<pre><code class="language-bash">git stash push -m &quot;WIP: customer segmentation&quot;
+</code></pre>
+<h3 id="list-stashes">List stashes</h3>
+<pre><code class="language-bash">git stash list
+</code></pre>
+<h3 id="inspect-a-stash">Inspect a stash</h3>
+<pre><code class="language-bash">git stash show
+git stash show -p
+</code></pre>
+<h3 id="apply-the-latest-stash-and-keep-it">Apply the latest stash and keep it</h3>
+<pre><code class="language-bash">git stash apply
+</code></pre>
+<h3 id="apply-a-specific-stash">Apply a specific stash</h3>
+<pre><code class="language-bash">git stash apply stash@{1}
+</code></pre>
+<h3 id="apply-and-remove-the-latest-stash">Apply and remove the latest stash</h3>
+<pre><code class="language-bash">git stash pop
+</code></pre>
+<h3 id="delete-a-stash">Delete a stash</h3>
+<pre><code class="language-bash">git stash drop stash@{0}
+</code></pre>
+<h3 id="delete-all-stashes">Delete all stashes</h3>
+<pre><code class="language-bash">git stash clear
+</code></pre>
+<p>This is destructive. Check the stash list before clearing it.</p>
+<h3 id="create-a-branch-from-a-stash">Create a branch from a stash</h3>
+<pre><code class="language-bash">git stash branch new-feature stash@{0}
+</code></pre>
+<p><strong>Best practice:</strong> stashes are temporary storage, not long-term backups. Commit work when it reaches a coherent state.</p>
+<hr />
+<h2 id="19-the-gitignore-file">19. The <code>.gitignore</code> file</h2>
+<p><code>.gitignore</code> tells Git which untracked files and folders to ignore. The <code>.gitignore</code> file itself should normally be committed so that collaborators share the same rules.</p>
+<p>Create a <code>.gitignore</code> file in the repository root.</p>
+<p>Example for a data analytics project:</p>
+<pre><code class="language-gitignore"># Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+temp/
+tmp/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data - review before publishing
+data/raw/
+data/private/
+</code></pre>
+<p>Adapt these rules to your project. Do not ignore files that collaborators need to reproduce the analysis.</p>
+<h3 id="common-pattern-syntax">Common pattern syntax</h3>
+<table>
+<thead>
+<tr>
+  <th>Pattern</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>*.log</code></td>
+  <td>Ignore files ending in <code>.log</code></td>
+</tr>
+<tr>
+  <td><code>temp/</code></td>
+  <td>Ignore a directory named <code>temp</code></td>
+</tr>
+<tr>
+  <td><code>data/*.csv</code></td>
+  <td>Ignore CSV files directly under <code>data</code></td>
+</tr>
+<tr>
+  <td><code># comment</code></td>
+  <td>Comment</td>
+</tr>
+<tr>
+  <td><code>!important.log</code></td>
+  <td>Exception to a previous ignore rule</td>
+</tr>
+</tbody>
+</table>
+<h3 id="check-whether-a-file-is-ignored">Check whether a file is ignored</h3>
+<pre><code class="language-bash">git check-ignore -v path/to/file
+</code></pre>
+<h3 id="important-gitignore-does-not-untrack-files-already-committed">Important: <code>.gitignore</code> does not untrack files already committed</h3>
+<p>If a file is already tracked:</p>
+<pre><code class="language-bash">git rm --cached filename.txt
+git commit -m &quot;Stop tracking local file&quot;
+</code></pre>
+<p>This removes it from Git's index but keeps the local file.</p>
+<p>If a secret was committed, removing it in a later commit is not enough: it remains in repository history. Revoke or rotate the exposed credential immediately and follow the hosting provider's guidance for removing sensitive data from history.</p>
+<hr />
+<h2 id="20-moving-renaming-and-deleting-files">20. Moving, renaming and deleting files</h2>
+<h3 id="delete-a-tracked-file">Delete a tracked file</h3>
+<pre><code class="language-bash">git rm notes.txt
+</code></pre>
+<p>This deletes the file and stages the deletion.</p>
+<h3 id="remove-from-git-but-keep-the-local-file">Remove from Git but keep the local file</h3>
+<pre><code class="language-bash">git rm --cached notes.txt
+</code></pre>
+<p>Useful when a file should no longer be tracked.</p>
+<h3 id="remove-a-directory-recursively">Remove a directory recursively</h3>
+<pre><code class="language-bash">git rm -r old-folder
+</code></pre>
+<h3 id="rename-or-move-a-file">Rename or move a file</h3>
+<pre><code class="language-bash">git mv old-name.sql new-name.sql
+git mv report.sql sql/report.sql
+</code></pre>
+<p>Then commit:</p>
+<pre><code class="language-bash">git commit -m &quot;Organize SQL scripts&quot;
+</code></pre>
+<p>Git detects renames by comparing file content; it does not store a rename as a special independent object.</p>
+<hr />
+<h2 id="21-tags-and-releases">21. Tags and releases</h2>
+<p>A tag is a label pointing to a particular commit. Tags are often used to mark releases or milestones.</p>
+<h3 id="create-a-lightweight-tag">Create a lightweight tag</h3>
+<pre><code class="language-bash">git tag v1.0
+</code></pre>
+<h3 id="create-an-annotated-tag">Create an annotated tag</h3>
+<pre><code class="language-bash">git tag -a v1.0 -m &quot;First portfolio release&quot;
+</code></pre>
+<p>Annotated tags include metadata and a message and are generally preferred for published releases.</p>
+<h3 id="tag-a-specific-commit">Tag a specific commit</h3>
+<pre><code class="language-bash">git tag -a v1.1 &lt;commit-hash&gt; -m &quot;Version 1.1&quot;
+</code></pre>
+<h3 id="list-and-inspect-tags">List and inspect tags</h3>
+<pre><code class="language-bash">git tag
+git show v1.0
+</code></pre>
+<h3 id="push-a-tag">Push a tag</h3>
+<pre><code class="language-bash">git push origin v1.0
+git push --tags
+</code></pre>
+<p>Pushing commits does not automatically push every local tag.</p>
+<h3 id="delete-a-local-tag">Delete a local tag</h3>
+<pre><code class="language-bash">git tag -d v1.0
+</code></pre>
+<h3 id="delete-a-remote-tag">Delete a remote tag</h3>
+<pre><code class="language-bash">git push origin --delete v1.0
+</code></pre>
+<p>Use tags to identify stable project milestones, such as <code>v1.0-dashboard</code>, <code>v1.1-data-cleaning</code> or a conventional semantic version like <code>v1.0.0</code>.</p>
+<hr />
+<h2 id="22-rebase-and-cherry-pick">22. Rebase and cherry-pick</h2>
+<p>These are useful intermediate Git tools. Learn ordinary branching, merging and conflict resolution first.</p>
+<h3 id="221-rebase">22.1 Rebase</h3>
+<p>Rebase reapplies commits from your current branch on top of another base commit. It can create a cleaner, more linear history.</p>
+<pre><code class="language-bash">git switch feature-branch
+git fetch origin
+git rebase origin/main
+</code></pre>
+<p>If conflicts occur:</p>
+<pre><code class="language-bash"># Resolve the files, then:
+git add &lt;file&gt;
+git rebase --continue
+</code></pre>
+<p>Cancel the rebase:</p>
+<pre><code class="language-bash">git rebase --abort
+</code></pre>
+<p>Skip the current commit (only if you intentionally want to omit its changes):</p>
+<pre><code class="language-bash">git rebase --skip
+</code></pre>
+<h3 id="interactive-rebase">Interactive rebase</h3>
+<pre><code class="language-bash">git rebase -i HEAD~3
+</code></pre>
+<p>Common actions include:</p>
+<ul>
+<li><code>pick</code>: keep the commit</li>
+<li><code>reword</code>: change its message</li>
+<li><code>edit</code>: pause to amend it</li>
+<li><code>squash</code>: combine it with the previous commit</li>
+<li><code>fixup</code>: combine it with the previous commit, discarding its message</li>
+</ul>
+<p><strong>Important:</strong> rebase rewrites commit history. Do not rebase commits on which other people are already depending, especially shared public branches, unless the team explicitly coordinates it.</p>
+<h3 id="222-cherry-pick">22.2 Cherry-pick</h3>
+<p>Cherry-pick applies the change introduced by a specific commit to your current branch:</p>
+<pre><code class="language-bash">git switch release-branch
+git cherry-pick &lt;commit-hash&gt;
+</code></pre>
+<p>If a conflict occurs, resolve it and run:</p>
+<pre><code class="language-bash">git add &lt;file&gt;
+git cherry-pick --continue
+</code></pre>
+<p>Cancel:</p>
+<pre><code class="language-bash">git cherry-pick --abort
+</code></pre>
+<p>Use cherry-pick selectively; it can duplicate changes across branches if used without a clear plan.</p>
+<hr />
+<h2 id="23-github-collaboration-workflow">23. GitHub collaboration workflow</h2>
+<p>A simple and widely used approach is GitHub Flow:</p>
+<pre><code class="language-text">main
+  |
+  +---- create feature branch
+              |
+              +---- edit -&gt; stage -&gt; commit
+              |
+              +---- push branch
+                        |
+                        +---- open Pull Request
+                                  |
+                                  +---- review and revise
+                                            |
+                                            +---- merge into main
+</code></pre>
+<h3 id="example-fix-a-sales-report-calculation">Example: fix a sales report calculation</h3>
+<pre><code class="language-bash"># Start from an up-to-date main branch
+git switch main
+git pull origin main
+
+# Create a focused branch
+git switch -c fix-sales-calculation
+
+# Make changes to the relevant file(s)
+git status
+git diff
+
+# Stage and inspect
+git add sql/monthly_sales.sql
+git diff --staged
+
+# Commit
+git commit -m &quot;Fix monthly sales calculation&quot;
+
+# Publish the branch
+git push -u origin fix-sales-calculation
+</code></pre>
+<p>Then open a pull request on GitHub. Explain:</p>
+<ul>
+<li>What problem was addressed?</li>
+<li>What changed?</li>
+<li>How was it checked?</li>
+<li>Are there assumptions or known limitations?</li>
+</ul>
+<p>After review and merge:</p>
+<pre><code class="language-bash">git switch main
+git pull origin main
+git branch -d fix-sales-calculation
+</code></pre>
+<p>If the remote branch was not automatically deleted:</p>
+<pre><code class="language-bash">git push origin --delete fix-sales-calculation
+</code></pre>
+<h3 id="pull-request-quality-checklist">Pull request quality checklist</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The PR has a specific title.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The description explains the reason for the change.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The diff contains only relevant files.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No credentials or private data are included.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Tests or validation steps are described.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Screenshots are included when they help reviewers understand a dashboard or report.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Review feedback has been addressed.</li>
+</ul>
+<hr />
+<h2 id="24-a-data-analysts-git-workflow">24. A data analyst's Git workflow</h2>
+<p>Version control is valuable for analytical work because an analysis often changes as business definitions, data sources and assumptions evolve.</p>
+<h3 id="241-what-should-an-analyst-track">24.1 What should an analyst track?</h3>
+<p>Good candidates:</p>
+<ul>
+<li>SQL queries and stored-procedure scripts</li>
+<li>Python scripts and notebooks (with outputs cleaned where appropriate)</li>
+<li>Data-cleaning and transformation code</li>
+<li>Documentation and data dictionaries</li>
+<li>Dashboard specifications and KPI definitions</li>
+<li>Reusable configuration templates</li>
+<li>Small synthetic/sample datasets that are safe to publish</li>
+</ul>
+<p>Use care with:</p>
+<ul>
+<li>Raw customer or employee data</li>
+<li>Personally identifiable information (PII)</li>
+<li>Confidential company information</li>
+<li>API keys, passwords and database credentials</li>
+<li>Large generated files</li>
+<li>Proprietary dashboard or workbook files</li>
+</ul>
+<p>Follow organizational data governance rules. Never upload company data to a personal public repository without explicit authorization.</p>
+<h3 id="242-example-analytics-project">24.2 Example analytics project</h3>
+<p>Suppose you are analyzing retail sales.</p>
+<pre><code class="language-text">retail-sales-analysis/
+│
+├── README.md
+├── .gitignore
+├── requirements.txt
+│
+├── data/
+│   ├── README.md
+│   └── sample/
+│
+├── sql/
+│   ├── 01_data_quality_checks.sql
+│   ├── 02_sales_summary.sql
+│   └── 03_customer_segments.sql
+│
+├── notebooks/
+│   ├── 01_exploration.ipynb
+│   └── 02_customer_analysis.ipynb
+│
+├── src/
+│   ├── clean_data.py
+│   └── visualizations.py
+│
+├── reports/
+│   └── findings.md
+│
+└── dashboard/
+    └── README.md
+</code></pre>
+<p>This structure is an example, not a mandatory standard. Adjust it to the size and tools of your project.</p>
+<h3 id="243-example-development-sequence">24.3 Example development sequence</h3>
+<pre><code class="language-bash">git init
+git branch -M main
+
+# Add project documentation and scripts
+git add README.md .gitignore sql/ src/
+git commit -m &quot;Create retail sales analysis structure&quot;
+
+# Work on a new analysis
+git switch -c feature-customer-segmentation
+
+# Add and validate the analysis
+git add sql/03_customer_segments.sql notebooks/02_customer_analysis.ipynb
+git diff --staged
+git commit -m &quot;Add customer segmentation analysis&quot;
+
+# Publish for review
+git push -u origin feature-customer-segmentation
+</code></pre>
+<h3 id="244-what-about-excel-and-power-bi-files">24.4 What about Excel and Power BI files?</h3>
+<p>Git can store <code>.xlsx</code> and <code>.pbix</code> files, but these are binary formats. Git generally cannot show meaningful line-by-line differences or automatically merge two people’s edits to the same file.</p>
+<p>Practical approaches:</p>
+<ul>
+<li>Track documentation, SQL, Python and text-based definitions in Git.</li>
+<li>Keep large files out of the repository unless there is a clear reason to include them.</li>
+<li>Use approved shared storage or the organization's Power BI deployment/versioning process for report files.</li>
+<li>Record data source, refresh instructions, measures, KPI definitions and screenshots in Markdown.</li>
+<li>Consider Git Large File Storage (Git LFS) only when the project genuinely needs large-file versioning and the hosting limits and team workflow support it.</li>
+</ul>
+<h3 id="245-a-reproducible-analysis">24.5 A reproducible analysis</h3>
+<p>A strong analytics repository should explain:</p>
+<ol>
+<li>Where the data comes from (without exposing restricted data).</li>
+<li>How to prepare or obtain it.</li>
+<li>Which scripts or notebooks to run and in what order.</li>
+<li>What assumptions and business definitions are used.</li>
+<li>What outputs are generated.</li>
+<li>What limitations affect interpretation.</li>
+</ol>
+<hr />
+<h2 id="25-recommended-project-structure">25. Recommended project structure</h2>
+<p>A portfolio repository can be organized by project:</p>
+<pre><code class="language-text">data-analytics-portfolio/
+│
+├── README.md
+│
+├── sql/
+│   └── README.md
+│
+├── excel/
+│   └── README.md
+│
+├── python/
+│   └── README.md
+│
+├── power-bi/
+│   └── README.md
+│
+└── projects/
+    ├── retail-sales-analysis/
+    │   ├── README.md
+    │   ├── sql/
+    │   ├── notebooks/
+    │   └── reports/
+    │
+    └── customer-churn-analysis/
+        ├── README.md
+        ├── src/
+        └── reports/
+</code></pre>
+<p>Keep each project README focused on the problem, methods, tools, results and limitations. A hiring manager should be able to understand the project without guessing how to open it.</p>
+<hr />
+<h2 id="26-common-errors-and-troubleshooting">26. Common errors and troubleshooting</h2>
+<h3 id="fatal-not-a-git-repository"><code>fatal: not a git repository</code></h3>
+<p>You are not inside a Git repository.</p>
+<pre><code class="language-bash">pwd
+ls
+cd path/to/your-project
+git status
+</code></pre>
+<p>Initialize with <code>git init</code> only if this is a new project. Otherwise, navigate to the existing repository.</p>
+<h3 id="author-identity-unknown"><code>Author identity unknown</code></h3>
+<p>Configure your name and email:</p>
+<pre><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+</code></pre>
+<h3 id="nothing-to-commit-working-tree-clean"><code>nothing to commit, working tree clean</code></h3>
+<p>Git does not see any changes to commit. Check that you edited a file in the repository and saved it.</p>
+<pre><code class="language-bash">git status
+</code></pre>
+<h3 id="src-refspec-main-does-not-match-any"><code>src refspec main does not match any</code></h3>
+<p>Often the branch has no commit yet, or the branch name is different.</p>
+<pre><code class="language-bash">git status
+git branch
+</code></pre>
+<p>Make an initial commit before pushing, and verify the branch name.</p>
+<h3 id="remote-origin-already-exists"><code>remote origin already exists</code></h3>
+<p>Inspect the remote:</p>
+<pre><code class="language-bash">git remote -v
+</code></pre>
+<p>Update it if necessary:</p>
+<pre><code class="language-bash">git remote set-url origin https://github.com/USERNAME/REPOSITORY.git
+</code></pre>
+<h3 id="rejected-non-fast-forward"><code>rejected (non-fast-forward)</code></h3>
+<p>The remote branch contains commits that your local branch does not have. Fetch and inspect before integrating:</p>
+<pre><code class="language-bash">git fetch origin
+git log --oneline --graph --decorate --all
+</code></pre>
+<p>If appropriate for your workflow:</p>
+<pre><code class="language-bash">git pull --rebase
+</code></pre>
+<p>Resolve conflicts if needed, then push again. Do not force-push to a shared branch to bypass this error.</p>
+<h3 id="authentication-failed">Authentication failed</h3>
+<ul>
+<li>Confirm that you are using the correct GitHub account.</li>
+<li>Confirm that you have permission to access the repository.</li>
+<li>Follow GitHub's current authentication guidance for HTTPS credentials or SSH keys.</li>
+<li>Do not put passwords or tokens directly into a remote URL or commit them to files.</li>
+</ul>
+<p>GitHub does not accept an account password as Git HTTPS authentication. Use an approved credential manager, a personal access token where required, or SSH authentication.</p>
+<h3 id="merge-conflict">Merge conflict</h3>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>Open the listed files, resolve the conflict markers, test the result and stage the resolved files. Complete the merge or abort it if necessary.</p>
+<h3 id="accidentally-committed-a-secret">Accidentally committed a secret</h3>
+<ol>
+<li>Revoke or rotate the exposed secret immediately.</li>
+<li>Remove it from the current files and add an appropriate ignore rule.</li>
+<li>Understand that a normal follow-up commit does not erase the secret from history.</li>
+<li>Follow GitHub's sensitive-data removal process and coordinate with collaborators if history rewriting is required.</li>
+</ol>
+<hr />
+<h2 id="27-best-practices">27. Best practices</h2>
+<h3 id="repository-habits">Repository habits</h3>
+<ul>
+<li>Use meaningful repository names and descriptions.</li>
+<li>Keep a useful README.</li>
+<li>Keep the repository focused and organized.</li>
+<li>Add a <code>.gitignore</code> before adding local or generated files.</li>
+<li>Do not commit credentials, personal data or confidential datasets.</li>
+<li>Include instructions for reproducing analytical results.</li>
+</ul>
+<h3 id="commit-habits">Commit habits</h3>
+<ul>
+<li>Commit small, logical units of work.</li>
+<li>Use clear, action-oriented commit messages.</li>
+<li>Inspect <code>git status</code> before staging.</li>
+<li>Inspect <code>git diff</code> and <code>git diff --staged</code> before committing.</li>
+<li>Avoid mixing unrelated changes in one commit.</li>
+</ul>
+<h3 id="branch-habits">Branch habits</h3>
+<ul>
+<li>Keep <code>main</code> stable.</li>
+<li>Use short-lived feature or fix branches.</li>
+<li>Pull frequently when collaborating.</li>
+<li>Use pull requests for review.</li>
+<li>Delete branches after merging when no longer needed.</li>
+</ul>
+<h3 id="safety-habits">Safety habits</h3>
+<ul>
+<li>Prefer <code>git revert</code> for undoing shared commits.</li>
+<li>Be cautious with <code>git reset --hard</code>, force-push and history rewriting.</li>
+<li>Do not amend commits already shared unless coordinated.</li>
+<li>Never treat Git as a backup for confidential or irreplaceable source data.</li>
+<li>Review repository visibility before publishing.</li>
+</ul>
+<hr />
+<h2 id="28-command-cheat-sheet">28. Command cheat sheet</h2>
+<h3 id="setup">Setup</h3>
+<pre><code class="language-bash">git --version
+git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+git config --list
+git config --global init.defaultBranch main
+</code></pre>
+<h3 id="start-and-inspect">Start and inspect</h3>
+<pre><code class="language-bash">git init
+git clone &lt;url&gt;
+git status
+git status --short
+git branch --show-current
+</code></pre>
+<h3 id="stage-and-commit">Stage and commit</h3>
+<pre><code class="language-bash">git add &lt;file&gt;
+git add -A
+git restore --staged &lt;file&gt;
+git diff
+git diff --staged
+git commit -m &quot;message&quot;
+git commit --amend
+</code></pre>
+<h3 id="history">History</h3>
+<pre><code class="language-bash">git log
+git log --oneline
+git log --oneline --graph --decorate --all
+git show &lt;commit&gt;
+git diff &lt;commit1&gt; &lt;commit2&gt;
+git blame &lt;file&gt;
+git reflog
+</code></pre>
+<h3 id="branch-and-merge">Branch and merge</h3>
+<pre><code class="language-bash">git branch
+git switch -c &lt;branch&gt;
+git switch &lt;branch&gt;
+git merge &lt;branch&gt;
+git merge --abort
+git branch -d &lt;branch&gt;
+git push origin --delete &lt;branch&gt;
+</code></pre>
+<h3 id="remote-and-synchronization">Remote and synchronization</h3>
+<pre><code class="language-bash">git remote -v
+git remote add origin &lt;url&gt;
+git remote set-url origin &lt;url&gt;
+git fetch origin
+git pull
+git push
+git push -u origin &lt;branch&gt;
+</code></pre>
+<h3 id="undo">Undo</h3>
+<pre><code class="language-bash">git restore &lt;file&gt;
+git restore --staged &lt;file&gt;
+git revert &lt;commit&gt;
+git revert --abort
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+</code></pre>
+<h3 id="stash">Stash</h3>
+<pre><code class="language-bash">git stash
+git stash -u
+git stash push -m &quot;WIP message&quot;
+git stash list
+git stash show -p
+git stash apply
+git stash pop
+git stash drop stash@{0}
+</code></pre>
+<h3 id="ignore-move-and-remove">Ignore, move and remove</h3>
+<pre><code class="language-bash">git check-ignore -v &lt;file&gt;
+git rm &lt;file&gt;
+git rm --cached &lt;file&gt;
+git rm -r &lt;folder&gt;
+git mv &lt;old-name&gt; &lt;new-name&gt;
+</code></pre>
+<h3 id="tags-and-advanced-history">Tags and advanced history</h3>
+<pre><code class="language-bash">git tag
+git tag -a v1.0 -m &quot;Release v1.0&quot;
+git show v1.0
+git push origin v1.0
+git push --tags
+git rebase &lt;branch&gt;
+git rebase --continue
+git rebase --abort
+git cherry-pick &lt;commit&gt;
+</code></pre>
+<hr />
+<h2 id="29-hands-on-exercises">29. Hands-on exercises</h2>
+<p>Complete these exercises in a practice repository. Avoid using private or company data.</p>
+<h3 id="exercise-1-create-a-repository">Exercise 1: Create a repository</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a folder named <code>git-learning</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Initialize Git.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create <code>README.md</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage and commit it.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>View the commit using <code>git log --oneline</code>.</li>
+</ul>
+<h3 id="exercise-2-understand-staging">Exercise 2: Understand staging</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create <code>notes.md</code> and <code>analysis.sql</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage only <code>notes.md</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Run <code>git status</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Commit <code>notes.md</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage and commit <code>analysis.sql</code> separately.</li>
+</ul>
+<h3 id="exercise-3-inspect-changes">Exercise 3: Inspect changes</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Edit <code>analysis.sql</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Run <code>git diff</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage the file.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Run <code>git diff --staged</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Commit the change.</li>
+</ul>
+<h3 id="exercise-4-create-and-merge-a-branch">Exercise 4: Create and merge a branch</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a branch named <code>feature-kpi</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Add a KPI definition to a Markdown file.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Commit the change.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Switch to <code>main</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Merge <code>feature-kpi</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Inspect the graph with <code>git log --oneline --graph --all</code>.</li>
+</ul>
+<h3 id="exercise-5-practice-a-conflict">Exercise 5: Practice a conflict</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a branch.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Change the same line in a file on both branches.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Commit both changes separately.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Merge one branch into the other.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Resolve the conflict manually.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage and complete the merge.</li>
+</ul>
+<h3 id="exercise-6-connect-to-github">Exercise 6: Connect to GitHub</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create an empty GitHub repository.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Add it as <code>origin</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Push your <code>main</code> branch.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Clone the repository into another folder.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Make a change in the clone, commit and push it.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Fetch or pull the change into your original local copy.</li>
+</ul>
+<h3 id="exercise-7-use-gitignore">Exercise 7: Use <code>.gitignore</code></h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a <code>.env</code> file containing fake sample values only.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Add <code>.env</code> to <code>.gitignore</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Confirm it is ignored with <code>git status</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create <code>.env.example</code> with placeholder variable names, not real secrets.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Commit the ignore file and example template.</li>
+</ul>
+<h3 id="exercise-8-recover-safely">Exercise 8: Recover safely</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Make and commit a small change.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Make a second change.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Use <code>git restore</code> only on a disposable test file to understand discarded edits.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create a separate commit and use <code>git revert</code> to reverse it.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Inspect the history to see the new revert commit.</li>
+</ul>
+<hr />
+<h2 id="30-knowledge-check">30. Knowledge check</h2>
+<p>Try answering before looking at the answers.</p>
+<ol>
+<li>What is the difference between Git and GitHub?</li>
+<li>What does <code>git init</code> create?</li>
+<li>What is the purpose of the staging area?</li>
+<li>Does <code>git commit</code> upload changes to GitHub?</li>
+<li>What is the difference between <code>git fetch</code> and <code>git pull</code>?</li>
+<li>Why would you create a feature branch?</li>
+<li>What is a merge conflict?</li>
+<li>Which command is generally safer for undoing a commit already shared with a team: <code>git reset</code> or <code>git revert</code>?</li>
+<li>Does <code>.gitignore</code> automatically stop tracking a file that was already committed?</li>
+<li>Why should an analyst avoid committing raw customer data or API keys?</li>
+</ol>
+<h3 id="answers">Answers</h3>
+<ol>
+<li>Git is version control software; GitHub hosts Git repositories and provides collaboration tools.</li>
+<li>A hidden <code>.git</code> directory that stores repository metadata and history.</li>
+<li>It lets you choose which changes go into the next commit.</li>
+<li>No. <code>git push</code> sends committed changes to a remote.</li>
+<li>Fetch downloads remote updates without integrating them; pull downloads and integrates them.</li>
+<li>To isolate work and keep the main branch stable.</li>
+<li>A situation where Git cannot automatically reconcile competing changes.</li>
+<li><code>git revert</code>, because it creates a new commit that reverses the earlier change.</li>
+<li>No. Use <code>git rm --cached &lt;file&gt;</code> to stop tracking it while keeping the local file.</li>
+<li>They may expose private information, violate policy or create security risks.</li>
+</ol>
+<hr />
+<h2 id="31-learning-roadmap-and-references">31. Learning roadmap and references</h2>
+<h3 id="suggested-learning-sequence">Suggested learning sequence</h3>
+<table>
+<thead>
+<tr>
+  <th>Stage</th>
+  <th>Focus</th>
+  <th>Practical outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>Install and configure Git</td>
+  <td>Git works in your terminal</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Init, status, add, commit</td>
+  <td>Create a local repository</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Diff and log</td>
+  <td>Inspect changes and history</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Branch and merge</td>
+  <td>Work independently and combine changes</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Remote, fetch, pull, push</td>
+  <td>Synchronize with GitHub</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Pull requests and forks</td>
+  <td>Collaborate on projects</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>Restore, revert, reset, stash</td>
+  <td>Recover from mistakes</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Tags, rebase and cherry-pick</td>
+  <td>Manage more complex histories</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>Apply Git to analytics</td>
+  <td>Publish a clean, reproducible portfolio project</td>
+</tr>
+</tbody>
+</table>
+<h3 id="official-learning-resources">Official learning resources</h3>
+<ul>
+<li><a href="https://git-scm.com/">Git official website</a></li>
+<li><a href="https://git-scm.com/book/en/v2">Pro Git book (free)</a></li>
+<li><a href="https://git-scm.com/docs">Git reference</a></li>
+<li><a href="https://docs.github.com/">GitHub Docs</a></li>
+<li><a href="https://skills.github.com/">GitHub Skills</a></li>
+<li><a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow guide</a></li>
+</ul>
+<hr />
+<h2 id="final-checklist">Final checklist</h2>
+<p>Before calling your Git and GitHub fundamentals complete, make sure you can do the following without copying every command:</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Explain version control, Git and GitHub.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Initialize and clone repositories.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Configure your Git identity.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Stage selected changes and make meaningful commits.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Read diffs and commit history.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Create, switch, merge and delete branches.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Resolve a basic merge conflict.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Add a remote and push, fetch and pull.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Open and respond to a pull request.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Use <code>.gitignore</code> and protect sensitive data.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Choose a safe undo command for the situation.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Organize an analytics project so another person can understand it.</li>
+</ul>
+<p><strong>The most important habit:</strong> before committing, run <code>git status</code> and review <code>git diff --staged</code>. A few seconds of review can prevent accidental commits of unrelated changes or sensitive files.</p>
+
+    </main>
+  </div>
+  <footer class="footer">A learning resource by Md Faisal · <a href="https://ergophile.co.in/">ergophile.co.in</a></footer>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.getElementById('toggleToc');
+    toggle?.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.toc-link').forEach(link => {
+      link.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

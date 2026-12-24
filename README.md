@@ -2,7 +2,6 @@
 
 > A practical, beginner-to-intermediate guide for learning version control and applying it to data analytics projects.
 >
-> This tutorial follows the Git & GitHub learning path in the **Analyst Career Plan - Master Document** and expands its topics into a hands-on reference.
 
 ---
 
