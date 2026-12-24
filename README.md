@@ -1,2 +1,2 @@
-# Git-GitHub-Tutorial-and-Study-Notes
-Learn Git &amp; Git Hub
+# Git GitHub Tutorial and Study-Notes
+
