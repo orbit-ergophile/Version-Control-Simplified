@@ -2,212 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-<meta name="theme-color" content="#202b2a">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical Git and GitHub learning guide by Md Faisal.">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#071525">
+  <meta name="description" content="A practical, hands-on Git and GitHub tutorial by Md Faisal. Learn version control, branching, collaboration and analytics workflows.">
+  <meta property="og:title" content="Version Control, Made Practical — Md Faisal">
+  <meta property="og:description" content="A hands-on guide to Git and GitHub, from first commits to collaborative workflows.">
+  <meta property="og:type" content="website">
   <title>Version Control, Made Practical — Md Faisal</title>
-  <style>
-
-    :root {
-      color-scheme: light;
-      --bg: #f4f3ef;
-      --panel: #fffefa;
-      --text: #202b2a;
-      --muted: #6e7975;
-      --line: #e4e4dc;
-      --accent: #647b70;
-      --accent-strong: #40594e;
-      --accent-soft: #edf1ed;
-      --code-bg: #202a29;
-      --code-text: #e9eee9;
-      --shadow: 0 12px 34px rgba(32,43,42,.045);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 15.5px/1.78 Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    a:hover { color: #293f35; }
-    .topbar {
-      background: #202b2a; color: #f7f7f1;
-      padding: 18px 26px 58px; border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .topbar-inner { max-width: 1320px; margin: auto; }
-    .site-nav {
-      display:flex; align-items:center; justify-content:space-between; gap:18px;
-      padding-bottom: 54px;
-    }
-    .brand {
-      color:#f7f7f1; font-size:.86rem; font-weight:700; letter-spacing:.09em;
-      text-transform:uppercase; text-decoration:none;
-    }
-    .brand-mark {
-      display:inline-grid; place-items:center; width:30px; height:30px; margin-right:9px;
-      border:1px solid rgba(255,255,255,.35); border-radius:50%; font-size:.72rem;
-      vertical-align:middle; letter-spacing:0;
-    }
-    .nav-link {
-      color:#d3dcd6; font-size:.82rem; text-decoration:none;
-      border-bottom:1px solid rgba(211,220,214,.35); padding-bottom:3px;
-    }
-    .nav-link:hover { color:white; border-color:white; }
-    .eyebrow {
-      color:#aebdb4; font-size:.72rem; font-weight:700; letter-spacing:.16em;
-      text-transform:uppercase;
-    }
-    .topbar h1 {
-      max-width:850px; margin:13px 0 13px; font-size:clamp(2.15rem,5vw,4.15rem);
-      line-height:1.08; font-weight:550; letter-spacing:-.055em;
-    }
-    .topbar p { max-width:690px; margin:0; color:#c3cec7; font-size:1.02rem; line-height:1.75; }
-    .hero-meta {
-      display:flex; flex-wrap:wrap; gap:9px 22px; margin-top:27px;
-      color:#b7c4bc; font-size:.76rem; letter-spacing:.04em;
-    }
-    .hero-meta span::before { content:"—"; color:#8ea497; margin-right:8px; }
-    .layout {
-      max-width:1320px; margin:34px auto 30px; padding:0 26px;
-      display:grid; grid-template-columns:260px minmax(0,1fr); gap:25px; align-items:start;
-    }
-    .sidebar {
-      position:sticky; top:18px; max-height:calc(100vh - 36px); overflow:auto;
-      background:rgba(255,254,250,.82); border:1px solid var(--line);
-      border-radius:5px; padding:19px 14px; box-shadow:none;
-    }
-    .sidebar-head {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      padding:0 8px 13px; border-bottom:1px solid var(--line);
-    }
-    .sidebar-head strong {
-      color:#384640; font-size:.72rem; font-weight:750; letter-spacing:.12em;
-      text-transform:uppercase;
-    }
-    .toc { display:flex; flex-direction:column; gap:2px; padding-top:11px; }
-    .toc-link {
-      display:block; padding:5px 8px; border-radius:3px; color:#64716a;
-      font-size:.76rem; line-height:1.48; transition:background .15s,color .15s;
-    }
-    .toc-link:hover { background:var(--accent-soft); color:var(--accent-strong); text-decoration:none; }
-    .toc-sub { padding-left:21px; font-size:.73rem; }
-    .content {
-      min-width:0; background:var(--panel); border:1px solid var(--line);
-      border-radius:5px; padding:clamp(25px,4.4vw,62px); box-shadow:var(--shadow);
-    }
-    .content > :first-child { margin-top:0; }
-    .content h1 {
-      font-size:2.15rem; line-height:1.18; letter-spacing:-.045em; font-weight:570;
-    }
-    .content h2 {
-      margin-top:2.7em; padding:0 0 .55em; border-bottom:1px solid var(--line);
-      color:#283632; font-size:1.55rem; line-height:1.3; letter-spacing:-.035em; font-weight:580;
-    }
-    .content h3 {
-      margin-top:1.9em; color:#40564b; font-size:1.08rem; letter-spacing:-.015em; font-weight:650;
-    }
-    .content p, .content li { color:#4d5a54; }
-    .content li { margin:.3em 0; padding-left:.12em; }
-    .content strong { color:#293a33; font-weight:680; }
-    .content blockquote {
-      margin:1.5em 0; padding:14px 19px; border-left:2px solid #8ca394;
-      background:#f2f4ef; color:#58665e; border-radius:0 3px 3px 0;
-    }
-    .content blockquote p { margin:.2em 0; }
-    .content code {
-      padding:.15em .4em; border-radius:3px; background:#eef0eb;
-      color:#526b5d; font-size:.87em;
-    }
-    .content pre {
-      overflow:auto; padding:19px 21px; border-radius:4px; background:var(--code-bg);
-      color:var(--code-text); line-height:1.62; font-size:.85rem;
-      border:1px solid rgba(0,0,0,.08);
-    }
-    .content pre code { padding:0; background:transparent; color:inherit; font-size:inherit; }
-    .content table {
-      display:block; width:100%; overflow-x:auto; border-collapse:collapse;
-      margin:1.5em 0; font-size:.88rem;
-    }
-    .content th, .content td {
-      padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top;
-    }
-    .content th {
-      background:#f0f2ed; color:#34453c; font-size:.76rem;
-      font-weight:750; letter-spacing:.045em;
-    }
-    .content tr:nth-child(even) td { background:#fbfaf6; }
-    .content hr { border:0; border-top:1px solid var(--line); margin:2.5em 0; }
-    .content img { max-width:100%; height:auto; }
-    .content input[type=checkbox] { margin-right:.5em; accent-color:var(--accent); }
-    .footer {
-      max-width:1320px; margin:0 auto 34px; padding:0 26px;
-      color:#87918b; font-size:.75rem; letter-spacing:.025em;
-    }
-    .toolbar { display:flex; gap:8px; align-items:center; }
-    .toolbar button {
-      border:1px solid #d9ded6; background:transparent; color:#5c6a61;
-      border-radius:3px; padding:6px 9px; cursor:pointer; font:inherit; font-size:.72rem;
-    }
-    .toolbar button:hover { background:var(--accent-soft); color:var(--accent-strong); }
-    .mobile-toc { display:none; }
-    @media (max-width:900px) {
-      .layout { grid-template-columns:1fr; margin-top:18px; }
-      .sidebar { position:static; max-height:none; }
-      .toc { display:none; }
-      .sidebar.open .toc { display:flex; }
-      .mobile-toc { display:inline-block; }
-      .site-nav { padding-bottom:38px; }
-    }
-    @media (max-width:600px) {
-      .topbar { padding:15px 19px 42px; }
-      .site-nav { padding-bottom:35px; }
-      .layout { padding:0 11px; }
-      .content { padding:23px 18px; }
-      .content h1 { font-size:1.75rem; }
-      .content h2 { font-size:1.34rem; }
-      .topbar p { font-size:.94rem; }
-    }
-    @media print {
-      body { background:white; }
-      .topbar { background:white; color:#111; padding:0; }
-      .topbar p, .eyebrow, .hero-meta { color:#444; }
-      .site-nav, .sidebar, .toolbar { display:none !important; }
-      .layout { display:block; margin:0; padding:0; }
-      .content { border:0; box-shadow:none; padding:0; }
-      .content pre { white-space:pre-wrap; }
-    }
-
-  </style>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="brand" href="https://ergophile.co.in/"><span class="brand-mark">MF</span>Md Faisal</a>
-        <a class="nav-link" href="https://ergophile.co.in/">Back to portfolio ↗</a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Md Faisal home"><img src="assets/ergophile-mark.webp" alt="" class="brand-mark"><span>MD FAISAL<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#about">About</a><a href="#learning">What you'll learn</a><a href="#tutorial">Tutorial</a>
+        <a class="nav-cta" href="https://github.com/orbit-ergophile/Version-Control-Simplified" target="_blank" rel="noreferrer">View on GitHub <span>↗</span></a>
       </nav>
-      <div class="eyebrow">Learning notes · Data and operations</div>
-      <h1>Version control,<br>made practical.</h1>
-      <p>A considered, hands-on guide to Git and GitHub — from your first repository to collaborative workflows and reliable analytics projects.</p>
-      <div class="hero-meta">
-        <span>Git fundamentals</span>
-        <span>GitHub collaboration</span>
-        <span>Data analytics workflow</span>
-      </div>
     </div>
   </header>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-head">
-        <strong>On this page</strong>
-        <div class="toolbar">
-          <button class="mobile-toc" id="toggleToc" type="button" aria-expanded="false">Contents</button>
-          <button type="button" onclick="window.print()" aria-label="Print or save as PDF">Print</button>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A practical learning resource</div>
+        <h1>Make version control<br><span>part of your workflow.</span></h1>
+        <p class="hero-lede">A clear, hands-on journey through Git and GitHub — build confidence with commits, branches, collaboration and real-world project workflows.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#tutorial">Explore the tutorial <span>↓</span></a>
+          <a class="button button-quiet" href="https://github.com/orbit-ergophile/Version-Control-Simplified" target="_blank" rel="noreferrer">Browse the repository <span>↗</span></a>
         </div>
+        <div class="hero-proof"><span class="proof-icon">⌘</span><span>Beginner-friendly</span><i></i><span>Practical examples</span><i></i><span>Free to learn</span></div>
       </div>
-      <nav class="toc" aria-label="Table of contents">
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="portrait-frame"><img src="assets/md-faisal.webp" alt="Portrait of Md Faisal"></div>
+        <div class="floating-card card-top"><span class="card-symbol">⎇</span><span><b>Learn by doing</b><small>One concept at a time</small></span></div>
+        <div class="floating-card card-bottom"><span class="status-dot"></span><span><b>Git → GitHub</b><small>From local to collaborative</small></span></div>
+        <div class="visual-caption">CREATED BY <strong>MD FAISAL</strong></div>
+      </div>
+      <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="intro-strip shell" id="about">
+      <div class="section-kicker">01 / ABOUT THE AUTHOR</div>
+      <div class="intro-grid">
+        <div><h2>Hi, I'm <span>Md Faisal.</span></h2></div>
+        <div class="intro-text"><p>I created this guide to make version control easier to understand and easier to use. I enjoy turning technical topics into structured, practical learning experiences that people can follow at their own pace.</p><p>This tutorial brings together the everyday Git skills that help keep projects organised, traceable and ready for collaboration.</p><a class="text-link" href="https://ergophile.co.in/" target="_blank" rel="noreferrer">Discover Ergophile <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="learning-section" id="learning">
+      <div class="shell">
+        <div class="section-kicker">02 / THE LEARNING PATH</div>
+        <div class="section-heading"><h2>Build skills that <span>stay useful.</span></h2><p>Understand the essentials, practise the workflow, then apply it to projects of your own.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">01</div><h3>Understand the foundations</h3><p>Learn what version control does, how Git works and how Git differs from GitHub.</p><span>CORE CONCEPTS</span></article>
+          <article class="feature-card"><div class="feature-icon">02</div><h3>Work with confidence</h3><p>Practise staging, commits, history, branches, merges and safely undoing mistakes.</p><span>DAILY WORKFLOW</span></article>
+          <article class="feature-card"><div class="feature-icon">03</div><h3>Collaborate and publish</h3><p>Connect remotes, push and pull changes, use pull requests and organise projects.</p><span>REAL-WORLD SKILLS</span></article>
+        </div>
+        <div class="learning-note"><span class="note-mark">✳</span><p><strong>Designed for practical learning.</strong> Examples include workflows for data analytics projects, from SQL scripts and notebooks to project documentation.</p></div>
+      </div>
+    </section>
+
+    <section class="tutorial-section shell" id="tutorial">
+      <div class="tutorial-heading"><div><div class="section-kicker">03 / THE COMPLETE GUIDE</div><h2>Your learning <span>workspace.</span></h2><p>Use the contents panel to jump to a topic, or work through the guide from beginning to end.</p></div><a class="button button-outline" href="https://github.com/orbit-ergophile/Version-Control-Simplified" target="_blank" rel="noreferrer">Source on GitHub ↗</a></div>
+      <div class="tutorial-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-head"><strong>IN THIS TUTORIAL</strong><button class="mobile-toc" id="toggleToc" type="button" aria-expanded="false">Contents <span>⌄</span></button></div>
+          <nav class="toc" aria-label="Table of contents">
         <a class="toc-link" href="#version-control-with-git-github-complete-tutorial">Version Control with Git &amp; GitHub — Complete Tutorial</a>
 <a class="toc-link" href="#1-learning-goals">1. Learning goals</a>
 <a class="toc-link" href="#2-what-is-version-control">2. What is version control?</a>
@@ -407,8 +277,9 @@
 <a class="toc-link toc-sub" href="#official-learning-resources">Official learning resources</a>
 <a class="toc-link" href="#final-checklist">Final checklist</a>
       </nav>
-    </aside>
-    <main class="content" id="main-content">
+          <button class="back-top" id="backTop" type="button">↑ Back to top</button>
+        </aside>
+        <main class="content" id="main-content">
       <h1 id="version-control-with-git-github-complete-tutorial">Version Control with Git &amp; GitHub — Complete Tutorial</h1>
 <blockquote>
 <p>A practical, beginner-to-intermediate guide for learning version control and applying it to data analytics projects.</p>
@@ -1966,21 +1837,13 @@ git cherry-pick &lt;commit&gt;
 <p><strong>The most important habit:</strong> before committing, run <code>git status</code> and review <code>git diff --staged</code>. A few seconds of review can prevent accidental commits of unrelated changes or sensitive files.</p>
 
     </main>
-  </div>
-  <footer class="footer">A learning resource by Md Faisal · <a href="https://ergophile.co.in/">ergophile.co.in</a></footer>
-  <script>
-    const sidebar = document.getElementById('sidebar');
-    const toggle = document.getElementById('toggleToc');
-    toggle?.addEventListener('click', () => {
-      const open = sidebar.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    document.querySelectorAll('.toc-link').forEach(link => {
-      link.addEventListener('click', () => {
-        sidebar.classList.remove('open');
-        toggle?.setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="footer-brand" href="#top"><img src="assets/ergophile-mark.webp" alt=""> Md Faisal</a><p>A practical learning resource, made to be shared.</p><div class="footer-links"><a href="https://github.com/orbit-ergophile/Version-Control-Simplified" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://ergophile.co.in/" target="_blank" rel="noreferrer">Ergophile ↗</a></div><small>© <span id="year"></span> Md Faisal. Keep learning, keep building.</small></div>
+  </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
