@@ -1,2 +1,2 @@
-# Git GitHub Tutorial and Study-Notes
+# Git GitHub Tutorial and Study Notes
 
