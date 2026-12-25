@@ -12,6 +12,10 @@ A practical, beginner-friendly guide to Git and GitHub by **Md Faisal**. Learn t
   <a href="https://github.com/orbit-ergophile/Version-Control-Simplified">View source on GitHub</a>
 </p>
 
+## Learning experience
+
+The website opens with a visual chapter guide so learners can choose a starting point, then continue into the complete searchable-by-topic tutorial with a dedicated contents panel.
+
 ## What you'll learn
 
 - Git fundamentals, repositories, staging and commits
